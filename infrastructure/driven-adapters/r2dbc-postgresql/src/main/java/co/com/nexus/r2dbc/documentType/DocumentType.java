@@ -1,4 +1,4 @@
-package co.com.nexus.r2dbc.documenttype;
+package co.com.nexus.r2dbc.documentType;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

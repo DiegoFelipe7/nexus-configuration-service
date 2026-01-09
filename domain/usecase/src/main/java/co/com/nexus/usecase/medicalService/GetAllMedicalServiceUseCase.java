@@ -1,7 +1,7 @@
-package co.com.nexus.usecase.medicalservice;
+package co.com.nexus.usecase.medicalService;
 
-import co.com.nexus.model.medicalservice.MedicalServiceModel;
-import co.com.nexus.model.medicalservice.gateways.MedicalServiceRepository;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
+import co.com.nexus.model.medicalService.gateways.MedicalServiceRepository;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import lombok.RequiredArgsConstructor;

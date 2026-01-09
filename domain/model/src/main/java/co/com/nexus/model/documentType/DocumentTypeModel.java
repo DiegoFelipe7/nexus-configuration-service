@@ -1,8 +1,7 @@
-package co.com.nexus.model.medicalservice;
+package co.com.nexus.model.documentType;
 
 import lombok.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -11,11 +10,10 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
-public class MedicalServiceModel {
+public class DocumentTypeModel {
     private UUID id;
     private String code;
     private String name;
-    private BigDecimal price;
     private String description;
     private boolean active;
     private LocalDate createdAt;

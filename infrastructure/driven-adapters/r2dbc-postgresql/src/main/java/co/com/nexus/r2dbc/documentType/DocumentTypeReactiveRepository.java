@@ -1,4 +1,4 @@
-package co.com.nexus.r2dbc.medicalservice;
+package co.com.nexus.r2dbc.documentType;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.query.ReactiveQueryByExampleExecutor;
@@ -8,6 +8,6 @@ import reactor.core.publisher.Flux;
 
 import java.util.UUID;
 
-public interface MedicalServiceReactiveRepository extends ReactiveCrudRepository<MedicalService, UUID>, ReactiveQueryByExampleExecutor<MedicalService>, ReactiveSortingRepository<MedicalService, UUID> {
-    Flux<MedicalService> findAllBy(Pageable pageable);
+public interface DocumentTypeReactiveRepository extends ReactiveCrudRepository<DocumentType, UUID>, ReactiveQueryByExampleExecutor<DocumentType>, ReactiveSortingRepository<DocumentType, UUID> {
+    Flux<DocumentType> findAllBy(Pageable pageable);
 }

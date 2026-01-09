@@ -1,0 +1,19 @@
+package co.com.nexus.model.shared.enums;
+
+public enum CenterType {
+    HOSPITAL,
+    CLINIC,
+    MEDICAL_CENTER,
+    LABORATORY,
+    IMAGING_CENTER,
+    PHARMACY,
+    DENTAL_CLINIC,
+    SPECIALTY_CLINIC,
+    REHABILITATION_CENTER,
+    URGENT_CARE_CENTER,
+    INDEPENDENT_DOCTOR_OFFICE,
+    HOME_CARE_SERVICE,
+    TELEMEDICINE_PROVIDER,
+    OTHER
+}
+

@@ -1,7 +1,6 @@
-package co.com.nexus.r2dbc.medicalservice.mapper;
-
-import co.com.nexus.model.medicalservice.MedicalServiceModel;
-import co.com.nexus.r2dbc.medicalservice.MedicalService;
+package co.com.nexus.r2dbc.medicalService.mapper;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
+import co.com.nexus.r2dbc.medicalService.MedicalService;
 
 public final class MedicalServiceMapper {
     private MedicalServiceMapper() {

@@ -1,7 +1,7 @@
-package co.com.nexus.r2dbc.documenttype.mapper;
+package co.com.nexus.r2dbc.documentType.mapper;
 
-import co.com.nexus.model.documenttype.DocumentTypeModel;
-import co.com.nexus.r2dbc.documenttype.DocumentType;
+import co.com.nexus.model.documentType.DocumentTypeModel;
+import co.com.nexus.r2dbc.documentType.DocumentType;
 
 public final class DocumentTypeMapper {
     private DocumentTypeMapper() {

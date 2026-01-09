@@ -1,7 +1,7 @@
-package co.com.nexus.usecase.documenttype;
+package co.com.nexus.usecase.documentType;
 
-import co.com.nexus.model.documenttype.DocumentTypeModel;
-import co.com.nexus.model.documenttype.gateways.DocumentTypeRepository;
+import co.com.nexus.model.documentType.DocumentTypeModel;
+import co.com.nexus.model.documentType.gateways.DocumentTypeRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 

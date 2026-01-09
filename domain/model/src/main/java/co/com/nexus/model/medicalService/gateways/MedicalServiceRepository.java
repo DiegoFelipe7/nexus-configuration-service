@@ -1,6 +1,6 @@
-package co.com.nexus.model.medicalservice.gateways;
+package co.com.nexus.model.medicalService.gateways;
 
-import co.com.nexus.model.medicalservice.MedicalServiceModel;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import reactor.core.publisher.Mono;

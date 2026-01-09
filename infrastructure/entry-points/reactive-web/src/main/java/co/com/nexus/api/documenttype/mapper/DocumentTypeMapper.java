@@ -1,7 +1,7 @@
 package co.com.nexus.api.documenttype.mapper;
 
 import co.com.nexus.api.documenttype.dto.DocumentTypeRequest;
-import co.com.nexus.model.documenttype.DocumentTypeModel;
+import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import org.springframework.web.reactive.function.server.ServerRequest;
 

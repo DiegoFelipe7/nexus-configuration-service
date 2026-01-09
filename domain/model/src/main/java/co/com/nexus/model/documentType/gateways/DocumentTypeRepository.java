@@ -1,6 +1,6 @@
-package co.com.nexus.model.documenttype.gateways;
+package co.com.nexus.model.documentType.gateways;
 
-import co.com.nexus.model.documenttype.DocumentTypeModel;
+import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import reactor.core.publisher.Mono;

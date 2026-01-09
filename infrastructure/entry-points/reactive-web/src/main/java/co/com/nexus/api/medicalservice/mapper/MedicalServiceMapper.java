@@ -1,7 +1,7 @@
 package co.com.nexus.api.medicalservice.mapper;
 
 import co.com.nexus.api.medicalservice.dto.MedicalServiceRequest;
-import co.com.nexus.model.medicalservice.MedicalServiceModel;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import org.springframework.web.reactive.function.server.ServerRequest;
 

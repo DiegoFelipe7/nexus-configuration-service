@@ -1,4 +1,4 @@
-package co.com.nexus.r2dbc.medicalservice;
+package co.com.nexus.r2dbc.medicalService;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

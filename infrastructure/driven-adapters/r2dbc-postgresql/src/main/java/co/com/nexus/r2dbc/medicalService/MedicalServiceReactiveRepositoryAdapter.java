@@ -1,13 +1,13 @@
-package co.com.nexus.r2dbc.documenttype;
+package co.com.nexus.r2dbc.medicalService;
 
-import co.com.nexus.model.documenttype.DocumentTypeModel;
-import co.com.nexus.model.documenttype.gateways.DocumentTypeRepository;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
+import co.com.nexus.model.medicalService.gateways.MedicalServiceRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.documenttype.mapper.DocumentTypeMapper;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
+import co.com.nexus.r2dbc.medicalService.mapper.MedicalServiceMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,25 +17,25 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 @Repository
-public class DocumentTypeReactiveRepositoryAdapter extends ReactiveAdapterOperations<
-        DocumentTypeModel,
-        DocumentType,
+public class MedicalServiceReactiveRepositoryAdapter extends ReactiveAdapterOperations<
+        MedicalServiceModel,
+        MedicalService,
         UUID,
-        DocumentTypeReactiveRepository
-        > implements DocumentTypeRepository {
-    public DocumentTypeReactiveRepositoryAdapter(DocumentTypeReactiveRepository repository, ObjectMapper mapper) {
+        MedicalServiceReactiveRepository
+        > implements MedicalServiceRepository {
+    public MedicalServiceReactiveRepositoryAdapter(MedicalServiceReactiveRepository repository, ObjectMapper mapper) {
 
-        super(repository, mapper, d -> mapper.map(d, DocumentTypeModel.DocumentTypeModelBuilder.class).build());
+        super(repository, mapper, d -> mapper.map(d, MedicalServiceModel.MedicalServiceModelBuilder.class).build());
     }
 
     @Override
-    public Mono<PagingResult<DocumentTypeModel>> findAllDocumentType(QueryParams queryParams) {
+    public Mono<PagingResult<MedicalServiceModel>> findAllMedicalService(QueryParams queryParams) {
         Pageable pageable = PageRequest.of(queryParams.getPage(), queryParams.getSize());
         return this.repository.findAllBy(pageable)
                 .collectList()
                 .zipWith(this.repository.count())
                 .map(tuple -> new PagingResult<>(
-                        tuple.getT1().stream().map(DocumentTypeMapper::mapToModel).toList(),
+                        tuple.getT1().stream().map(MedicalServiceMapper::mapToModel).toList(),
                         queryParams.getPage(),
                         queryParams.getSize(),
                         tuple.getT2(),
@@ -46,7 +46,7 @@ public class DocumentTypeReactiveRepositoryAdapter extends ReactiveAdapterOperat
     @Override
     public Mono<Void> deleteById(UUID id) {
         return repository.findById(id)
-                .switchIfEmpty(Mono.error(new NexusException("EL TIPO DE DOCUMENTO NO EXISTE", HttpStatus.NOT_FOUND)))
-                .flatMap(existingDocumentType -> repository.delete(existingDocumentType));
+                .switchIfEmpty(Mono.error(new NexusException("EL SERVICIO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)))
+                .flatMap(existingMedicalService -> repository.delete(existingMedicalService));
     }
 }
