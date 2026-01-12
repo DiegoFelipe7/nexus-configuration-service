@@ -15,6 +15,6 @@ public class GetAllInsuranceUseCase implements Function<QueryParams, Mono<Paging
 
     @Override
     public Mono<PagingResult<InsuranceModel>> apply(QueryParams queryParams) {
-        return insuranceRepository.findAllInsurance(queryParams);
+        return insuranceRepository.findAll(queryParams);
     }
 }

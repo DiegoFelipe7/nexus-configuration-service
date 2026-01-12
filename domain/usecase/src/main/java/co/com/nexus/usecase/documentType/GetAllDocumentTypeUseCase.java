@@ -15,6 +15,6 @@ public class GetAllDocumentTypeUseCase implements Function<QueryParams, Mono<Pag
 
     @Override
     public Mono<PagingResult<DocumentTypeModel>> apply(QueryParams queryParams) {
-        return documentTypeRepository.findAllDocumentType(queryParams);
+        return documentTypeRepository.findAll(queryParams);
     }
 }

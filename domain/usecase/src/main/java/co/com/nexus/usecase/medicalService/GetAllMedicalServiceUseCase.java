@@ -15,6 +15,6 @@ public class GetAllMedicalServiceUseCase implements Function<QueryParams, Mono<P
 
     @Override
     public Mono<PagingResult<MedicalServiceModel>> apply(QueryParams queryParams) {
-        return medicalServiceRepository.findAllMedicalService(queryParams);
+        return medicalServiceRepository.findAll(queryParams);
     }
 }
