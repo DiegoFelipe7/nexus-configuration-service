@@ -2,12 +2,15 @@ package co.com.nexus.r2dbc.documentType;
 
 import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.documentType.gateways.DocumentTypeRepository;
+import co.com.nexus.model.medicalCenter.MedicalCenterModel;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import co.com.nexus.r2dbc.documentType.mapper.DocumentTypeMapper;
+import co.com.nexus.r2dbc.filter.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
+import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -29,18 +32,25 @@ public class DocumentTypeReactiveRepositoryAdapter extends ReactiveAdapterOperat
     }
 
     @Override
-    public Mono<PagingResult<DocumentTypeModel>> findAllDocumentType(QueryParams queryParams) {
+    public Mono<PagingResult<DocumentTypeModel>> findAll(QueryParams queryParams) {
         Pageable pageable = PageRequest.of(queryParams.getPage(), queryParams.getSize());
-        return this.repository.findAllBy(pageable)
-                .collectList()
-                .zipWith(this.repository.count())
-                .map(tuple -> new PagingResult<>(
-                        tuple.getT1().stream().map(DocumentTypeMapper::mapToModel).toList(),
-                        queryParams.getPage(),
-                        queryParams.getSize(),
-                        tuple.getT2(),
-                        (int) Math.ceil((double) tuple.getT2() / queryParams.getSize())
-                ));
+        return PagingExecutor.execute(
+                queryParams,
+                this.repository.findAllBy(pageable).collectList(),
+                this.repository.count(),
+                DocumentTypeMapper::mapToModel
+        );
+    }
+
+
+    @Override
+    public Mono<DocumentTypeModel> findById(UUID id) {
+        return super.findById(id);
+    }
+
+    @Override
+    public Mono<DocumentTypeModel> save(DocumentTypeModel documentTypeModel) {
+        return super.save(documentTypeModel);
     }
 
     @Override

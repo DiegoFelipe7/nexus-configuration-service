@@ -6,8 +6,10 @@ import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
+import co.com.nexus.r2dbc.filter.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.insurance.mapper.InsuranceMapper;
+import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -29,18 +31,24 @@ public class InsuranceReactiveRepositoryAdapter extends ReactiveAdapterOperation
     }
 
     @Override
-    public Mono<PagingResult<InsuranceModel>> findAllInsurance(QueryParams queryParams) {
+    public Mono<PagingResult<InsuranceModel>> findAll(QueryParams queryParams) {
         Pageable pageable = PageRequest.of(queryParams.getPage(), queryParams.getSize());
-        return this.repository.findAllBy(pageable)
-                .collectList()
-                .zipWith(this.repository.count())
-                .map(tuple -> new PagingResult<>(
-                        tuple.getT1().stream().map(InsuranceMapper::mapToModel).toList(),
-                        queryParams.getPage(),
-                        queryParams.getSize(),
-                        tuple.getT2(),
-                        (int) Math.ceil((double) tuple.getT2() / queryParams.getSize())
-                ));
+        return PagingExecutor.execute(
+                queryParams,
+                this.repository.findAllBy(pageable).collectList(),
+                this.repository.count(),
+                InsuranceMapper::mapToModel
+        );
+    }
+
+    @Override
+    public Mono<InsuranceModel> findById(UUID id) {
+        return super.findById(id);
+    }
+
+    @Override
+    public Mono<InsuranceModel> save(InsuranceModel insuranceModel) {
+        return super.save(insuranceModel);
     }
 
     @Override

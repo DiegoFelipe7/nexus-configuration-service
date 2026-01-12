@@ -8,7 +8,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 public interface DocumentTypeRepository {
-    Mono<PagingResult<DocumentTypeModel>> findAllDocumentType(QueryParams queryParams);
+    Mono<PagingResult<DocumentTypeModel>> findAll(QueryParams queryParams);
 
     Mono<DocumentTypeModel> findById(UUID id);
 

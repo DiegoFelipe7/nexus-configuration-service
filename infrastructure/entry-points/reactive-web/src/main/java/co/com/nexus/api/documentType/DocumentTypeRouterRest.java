@@ -1,4 +1,4 @@
-package co.com.nexus.api.documenttype;
+package co.com.nexus.api.documentType;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

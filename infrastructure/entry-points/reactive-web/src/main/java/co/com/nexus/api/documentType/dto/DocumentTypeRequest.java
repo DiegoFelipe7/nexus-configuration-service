@@ -1,4 +1,4 @@
-package co.com.nexus.api.documenttype.dto;
+package co.com.nexus.api.documentType.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,8 +1,9 @@
-package co.com.nexus.api.documenttype;
+package co.com.nexus.api.documentType;
 
 import co.com.nexus.api.config.ObjectValidator;
-import co.com.nexus.api.documenttype.dto.DocumentTypeRequest;
-import co.com.nexus.api.documenttype.mapper.DocumentTypeMapper;
+import co.com.nexus.api.documentType.dto.DocumentTypeRequest;
+import co.com.nexus.api.documentType.mapper.DocumentTypeMapper;
+import co.com.nexus.api.shared.mapper.QueryParamsMapper;
 import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.usecase.documentType.CreateDocumentTypeUseCase;
@@ -39,7 +40,7 @@ public class DocumentTypeHandler {
     public Mono<ServerResponse> getAllDocumentTypes(ServerRequest request) {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getAllDocumentTypeUseCase.apply(DocumentTypeMapper.mapToQueryParams(request)), PagingResult.class);
+                .body(getAllDocumentTypeUseCase.apply(QueryParamsMapper.mapToQueryParams(request)), PagingResult.class);
     }
 
     public Mono<ServerResponse> getDocumentTypeById(ServerRequest request) {
