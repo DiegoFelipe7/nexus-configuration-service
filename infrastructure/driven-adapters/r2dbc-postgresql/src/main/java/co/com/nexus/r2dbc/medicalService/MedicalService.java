@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -21,6 +22,7 @@ public class MedicalService {
     private UUID id;
     private String code;
     private String name;
+    private BigDecimal price;
     private String description;
     private boolean active;
     private LocalDate createdAt;

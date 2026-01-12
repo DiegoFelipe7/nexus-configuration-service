@@ -2,8 +2,6 @@ package co.com.nexus.r2dbc.insurance;
 
 import co.com.nexus.model.insurance.InsuranceModel;
 import co.com.nexus.model.insurance.gateways.InsuranceRepository;
-import co.com.nexus.model.shared.constants.HttpStatus;
-import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import co.com.nexus.r2dbc.filter.PagingExecutor;
