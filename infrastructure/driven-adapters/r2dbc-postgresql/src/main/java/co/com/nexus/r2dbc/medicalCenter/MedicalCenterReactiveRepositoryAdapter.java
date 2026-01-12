@@ -2,8 +2,6 @@ package co.com.nexus.r2dbc.medicalCenter;
 
 import co.com.nexus.model.medicalCenter.MedicalCenterModel;
 import co.com.nexus.model.medicalCenter.gateways.MedicalCenterRepository;
-import co.com.nexus.model.medicalService.MedicalServiceModel;
-import co.com.nexus.model.medicalService.gateways.MedicalServiceRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
@@ -11,8 +9,6 @@ import co.com.nexus.model.shared.pagination.QueryParams;
 import co.com.nexus.r2dbc.filter.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
-import co.com.nexus.r2dbc.medicalService.MedicalService;
-import co.com.nexus.r2dbc.medicalService.mapper.MedicalServiceMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

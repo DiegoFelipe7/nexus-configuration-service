@@ -1,19 +1,15 @@
 package co.com.nexus.api.medicalCenter;
 
 import co.com.nexus.api.config.ObjectValidator;
-import co.com.nexus.api.insurance.dto.InsuranceRequest;
-import co.com.nexus.api.insurance.mapper.InsuranceMapper;
 import co.com.nexus.api.medicalCenter.dto.MedicalCenterRequest;
 import co.com.nexus.api.medicalCenter.mapper.MedicalCenterMapper;
 import co.com.nexus.api.shared.mapper.QueryParamsMapper;
-import co.com.nexus.model.insurance.InsuranceModel;
 import co.com.nexus.model.medicalCenter.MedicalCenterModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.usecase.medicalCenter.CreateMedicalCenterUseCase;
 import co.com.nexus.usecase.medicalCenter.GetAllMedicalCenterUseCase;
 import co.com.nexus.usecase.medicalCenter.GetMedicalCenterByIdUseCase;
 import co.com.nexus.usecase.medicalCenter.UpdateMedicalCenterUseCase;
-import co.com.nexus.usecase.medicalService.GetAllMedicalServiceUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;

@@ -2,8 +2,6 @@ package co.com.nexus.api.documentType.mapper;
 
 import co.com.nexus.api.documentType.dto.DocumentTypeRequest;
 import co.com.nexus.model.documentType.DocumentTypeModel;
-import co.com.nexus.model.shared.pagination.QueryParams;
-import org.springframework.web.reactive.function.server.ServerRequest;
 
 import java.time.LocalDate;
 

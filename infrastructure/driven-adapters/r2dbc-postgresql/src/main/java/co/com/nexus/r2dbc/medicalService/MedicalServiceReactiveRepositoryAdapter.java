@@ -1,6 +1,5 @@
 package co.com.nexus.r2dbc.medicalService;
 
-import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.medicalService.MedicalServiceModel;
 import co.com.nexus.model.medicalService.gateways.MedicalServiceRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;

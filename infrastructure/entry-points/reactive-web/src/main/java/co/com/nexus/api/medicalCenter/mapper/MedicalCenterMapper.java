@@ -1,10 +1,7 @@
 package co.com.nexus.api.medicalCenter.mapper;
 
-import co.com.nexus.api.insurance.dto.InsuranceRequest;
 import co.com.nexus.api.medicalCenter.dto.MedicalCenterRequest;
-import co.com.nexus.model.insurance.InsuranceModel;
 import co.com.nexus.model.medicalCenter.MedicalCenterModel;
-import co.com.nexus.model.shared.enums.CenterType;
 
 import java.time.LocalDate;
 

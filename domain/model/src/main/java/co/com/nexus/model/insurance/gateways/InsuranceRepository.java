@@ -9,10 +9,6 @@ import java.util.UUID;
 
 public interface InsuranceRepository {
     Mono<PagingResult<InsuranceModel>> findAll(QueryParams queryParams);
-
     Mono<InsuranceModel> findById(UUID id);
-
     Mono<InsuranceModel> save(InsuranceModel insurance);
-
-    Mono<Void> deleteById(UUID id);
 }
