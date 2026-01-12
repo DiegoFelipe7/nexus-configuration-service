@@ -1,4 +1,4 @@
-package co.com.nexus.api.medicalservice;
+package co.com.nexus.api.medicalService;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

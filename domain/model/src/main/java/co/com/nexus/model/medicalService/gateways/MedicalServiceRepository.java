@@ -8,7 +8,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 public interface MedicalServiceRepository {
-    Mono<PagingResult<MedicalServiceModel>> findAllMedicalService(QueryParams queryParams);
+    Mono<PagingResult<MedicalServiceModel>> findAll(QueryParams queryParams);
 
     Mono<MedicalServiceModel> findById(UUID id);
 

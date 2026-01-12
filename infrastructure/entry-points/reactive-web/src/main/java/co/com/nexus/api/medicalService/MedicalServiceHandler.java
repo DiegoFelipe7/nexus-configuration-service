@@ -1,8 +1,9 @@
-package co.com.nexus.api.medicalservice;
+package co.com.nexus.api.medicalService;
 
 import co.com.nexus.api.config.ObjectValidator;
-import co.com.nexus.api.medicalservice.dto.MedicalServiceRequest;
-import co.com.nexus.api.medicalservice.mapper.MedicalServiceMapper;
+import co.com.nexus.api.medicalService.dto.MedicalServiceRequest;
+import co.com.nexus.api.medicalService.mapper.MedicalServiceMapper;
+import co.com.nexus.api.shared.mapper.QueryParamsMapper;
 import co.com.nexus.model.medicalService.MedicalServiceModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.usecase.medicalService.CreateMedicalServiceUseCase;
@@ -39,7 +40,7 @@ public class MedicalServiceHandler {
     public Mono<ServerResponse> getAllMedicalServices(ServerRequest request) {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getAllMedicalServiceUseCase.apply(MedicalServiceMapper.mapToQueryParams(request)), PagingResult.class);
+                .body(getAllMedicalServiceUseCase.apply(QueryParamsMapper.mapToQueryParams(request)), PagingResult.class);
     }
 
     public Mono<ServerResponse> getMedicalServiceById(ServerRequest request) {

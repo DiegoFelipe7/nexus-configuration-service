@@ -1,11 +1,13 @@
 package co.com.nexus.r2dbc.medicalService;
 
+import co.com.nexus.model.documentType.DocumentTypeModel;
 import co.com.nexus.model.medicalService.MedicalServiceModel;
 import co.com.nexus.model.medicalService.gateways.MedicalServiceRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
+import co.com.nexus.r2dbc.filter.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.medicalService.mapper.MedicalServiceMapper;
 import org.reactivecommons.utils.ObjectMapper;
@@ -29,18 +31,27 @@ public class MedicalServiceReactiveRepositoryAdapter extends ReactiveAdapterOper
     }
 
     @Override
-    public Mono<PagingResult<MedicalServiceModel>> findAllMedicalService(QueryParams queryParams) {
+    public Mono<PagingResult<MedicalServiceModel>> findAll(QueryParams queryParams) {
         Pageable pageable = PageRequest.of(queryParams.getPage(), queryParams.getSize());
-        return this.repository.findAllBy(pageable)
-                .collectList()
-                .zipWith(this.repository.count())
-                .map(tuple -> new PagingResult<>(
-                        tuple.getT1().stream().map(MedicalServiceMapper::mapToModel).toList(),
-                        queryParams.getPage(),
-                        queryParams.getSize(),
-                        tuple.getT2(),
-                        (int) Math.ceil((double) tuple.getT2() / queryParams.getSize())
-                ));
+        return PagingExecutor.execute(
+                queryParams,
+                this.repository.findAllBy(pageable).collectList(),
+                this.repository.count(),
+                MedicalServiceMapper::mapToModel
+        );
+
+    }
+
+    @Override
+    public Mono<MedicalServiceModel> findById(UUID id) {
+        return super.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("EL SERVICIO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)));
+
+    }
+
+    @Override
+    public Mono<MedicalServiceModel> save(MedicalServiceModel documentTypeModel) {
+        return super.save(documentTypeModel);
     }
 
     @Override

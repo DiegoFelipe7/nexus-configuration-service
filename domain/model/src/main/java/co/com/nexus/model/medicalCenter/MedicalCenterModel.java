@@ -5,7 +5,6 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.util.UUID;
-//import lombok.NoArgsConstructor;
 
 
 @Getter
@@ -13,7 +12,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
-public class MedicalCenter {
+public class MedicalCenterModel {
     private UUID id;
     private String nit;
     private CenterType centerType;
@@ -26,5 +25,10 @@ public class MedicalCenter {
     private String city;
     private LocalDate createdAt;
     private LocalDate updatedAt;
+
+
+    public String generateUniqueCode() {
+        return this.nit = UUID.randomUUID().toString();
+    }
 
 }

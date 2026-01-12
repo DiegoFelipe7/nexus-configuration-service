@@ -1,4 +1,4 @@
-package co.com.nexus.api.medicalservice.dto;
+package co.com.nexus.api.medicalService.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
