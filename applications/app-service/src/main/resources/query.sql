@@ -33,6 +33,25 @@ CREATE TABLE medical_centers (
                                  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE medical_center_branches (
+                                         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+                                         medical_center_id UUID NOT NULL,
+                                         name VARCHAR(150) NOT NULL,
+                                         address VARCHAR(255) NOT NULL,
+                                         city VARCHAR(100) NOT NULL,
+                                         country VARCHAR(100) NOT NULL,
+                                         phone VARCHAR(50),
+                                         email VARCHAR(150),
+                                         active BOOLEAN NOT NULL DEFAULT true,
+                                         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                                         updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                                         CONSTRAINT fk_branch_center
+                                             FOREIGN KEY (medical_center_id)
+                                                 REFERENCES medical_centers(id)
+                                                 ON DELETE CASCADE
+);
+
 
 CREATE TABLE medical_services (
                                   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

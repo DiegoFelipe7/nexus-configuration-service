@@ -27,8 +27,8 @@ public class MedicalCenterModel {
     private LocalDate updatedAt;
 
 
-    public String generateUniqueCode() {
-        return this.nit = UUID.randomUUID().toString();
+    public void generateUniqueCode() {
+        this.nit = UUID.randomUUID().toString();
     }
 
 }
