@@ -36,7 +36,7 @@ public class MedicalCenterBranchesHandler {
                 .flatMap(req -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
                         .body(createMedicalCenterBranchesUseCase.apply(
-                                MedicalCenterBranchesMapper.mapToModel(req)), 
+                                MedicalCenterBranchesMapper.toModel(req)),
                                 MedicalCenterBranchesModel.class));
     }
 
@@ -64,7 +64,7 @@ public class MedicalCenterBranchesHandler {
                         .contentType(MediaType.APPLICATION_JSON)
                         .body(updateMedicalCenterBranchesUseCase.apply(
                                 UUID.fromString(id), 
-                                MedicalCenterBranchesMapper.mapToModel(req)), 
+                                MedicalCenterBranchesMapper.toModel(req)),
                                 MedicalCenterBranchesModel.class));
     }
 

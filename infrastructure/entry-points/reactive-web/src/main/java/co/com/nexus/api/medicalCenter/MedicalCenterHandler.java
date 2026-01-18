@@ -48,7 +48,7 @@ public class MedicalCenterHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(createMedicalCenterUseCase.apply(MedicalCenterMapper.mapToMedicalCenterModel(ele)), MedicalCenterModel.class));
+                        .body(createMedicalCenterUseCase.apply(MedicalCenterMapper.toModel(ele)), MedicalCenterModel.class));
     }
 
 
@@ -58,7 +58,7 @@ public class MedicalCenterHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateMedicalCenterUseCase.apply(UUID.fromString(id), MedicalCenterMapper.mapToMedicalCenterModel(ele)), MedicalCenterModel.class));
+                        .body(updateMedicalCenterUseCase.apply(UUID.fromString(id), MedicalCenterMapper.toModel(ele)), MedicalCenterModel.class));
     }
 
 

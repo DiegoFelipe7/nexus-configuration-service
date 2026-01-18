@@ -34,7 +34,7 @@ public class InsuranceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(createInsuranceUseCase.apply(InsuranceMapper.mapToUserModel(ele)), InsuranceModel.class));
+                        .body(createInsuranceUseCase.apply(InsuranceMapper.toModel(ele)), InsuranceModel.class));
     }
 
     public Mono<ServerResponse> getAllInsurances(ServerRequest request) {
@@ -56,6 +56,6 @@ public class InsuranceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateInsuranceUseCase.apply(UUID.fromString(id), InsuranceMapper.mapToUserModel(ele)), InsuranceModel.class));
+                        .body(updateInsuranceUseCase.apply(UUID.fromString(id), InsuranceMapper.toModel(ele)), InsuranceModel.class));
     }
 }

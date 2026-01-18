@@ -10,7 +10,7 @@ public final class MedicalCenterMapper {
         throw new IllegalStateException("Utility class");
     }
 
-    public static MedicalCenterModel mapToMedicalCenterModel(MedicalCenterRequest request) {
+    public static MedicalCenterModel toModel(MedicalCenterRequest request) {
         return MedicalCenterModel.builder()
                 .name(request.getNit())
                 .centerType(request.getCenterType())

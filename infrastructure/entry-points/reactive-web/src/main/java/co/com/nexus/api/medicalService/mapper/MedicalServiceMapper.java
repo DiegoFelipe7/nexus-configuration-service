@@ -11,7 +11,7 @@ public final class MedicalServiceMapper {
     }
 
 
-    public static MedicalServiceModel mapToUserModel(MedicalServiceRequest request) {
+    public static MedicalServiceModel toModel(MedicalServiceRequest request) {
         return MedicalServiceModel.builder()
                 .code(request.getCode())
                 .name(request.getName())

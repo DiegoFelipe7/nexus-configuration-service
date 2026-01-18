@@ -10,7 +10,7 @@ public final class MedicalCenterBranchesMapper {
         throw new IllegalStateException("Utility class");
     }
 
-    public static MedicalCenterBranchesModel mapToModel(MedicalCenterBranchesRequest request) {
+    public static MedicalCenterBranchesModel toModel(MedicalCenterBranchesRequest request) {
         return MedicalCenterBranchesModel.builder()
                 .medicalCenterId(request.getMedicalCenterId())
                 .name(request.getName())

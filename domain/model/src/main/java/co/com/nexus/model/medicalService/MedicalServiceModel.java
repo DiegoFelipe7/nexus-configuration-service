@@ -16,6 +16,7 @@ public class MedicalServiceModel {
     private String code;
     private String name;
     private BigDecimal price;
+    private Long durationInMinutes;
     private String description;
     private boolean active;
     private LocalDate createdAt;

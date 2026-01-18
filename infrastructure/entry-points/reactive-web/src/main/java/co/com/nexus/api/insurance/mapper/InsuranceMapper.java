@@ -10,7 +10,7 @@ public final class InsuranceMapper {
         throw new IllegalStateException("Utility class");
     }
 
-    public static InsuranceModel mapToUserModel(InsuranceRequest request) {
+    public static InsuranceModel toModel(InsuranceRequest request) {
         return InsuranceModel.builder()
                 .name(request.getName())
                 .policyNumber(request.getPolicyNumber())

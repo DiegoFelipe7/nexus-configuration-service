@@ -34,7 +34,7 @@ public class MedicalServiceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(createMedicalServiceUseCase.apply(MedicalServiceMapper.mapToUserModel(ele)), MedicalServiceModel.class));
+                        .body(createMedicalServiceUseCase.apply(MedicalServiceMapper.toModel(ele)), MedicalServiceModel.class));
     }
 
     public Mono<ServerResponse> getAllMedicalServices(ServerRequest request) {
@@ -56,6 +56,6 @@ public class MedicalServiceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateMedicalServiceUseCase.apply(UUID.fromString(id), MedicalServiceMapper.mapToUserModel(ele)), MedicalServiceModel.class));
+                        .body(updateMedicalServiceUseCase.apply(UUID.fromString(id), MedicalServiceMapper.toModel(ele)), MedicalServiceModel.class));
     }
 }

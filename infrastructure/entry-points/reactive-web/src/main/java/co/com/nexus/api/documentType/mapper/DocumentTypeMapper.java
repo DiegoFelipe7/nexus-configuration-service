@@ -10,7 +10,7 @@ public final class DocumentTypeMapper {
         throw new IllegalStateException("Utility class");
     }
 
-    public static DocumentTypeModel mapToUserModel(DocumentTypeRequest request) {
+    public static DocumentTypeModel toModel(DocumentTypeRequest request) {
         return DocumentTypeModel.builder()
                 .code(request.getCode())
                 .name(request.getName())

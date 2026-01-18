@@ -34,7 +34,7 @@ public class DocumentTypeHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(createDocumentTypeUseCase.apply(DocumentTypeMapper.mapToUserModel(ele)), DocumentTypeModel.class));
+                        .body(createDocumentTypeUseCase.apply(DocumentTypeMapper.toModel(ele)), DocumentTypeModel.class));
     }
 
     public Mono<ServerResponse> getAllDocumentTypes(ServerRequest request) {
@@ -56,6 +56,6 @@ public class DocumentTypeHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateDocumentTypeUseCase.apply(UUID.fromString(id), DocumentTypeMapper.mapToUserModel(ele)), DocumentTypeModel.class));
+                        .body(updateDocumentTypeUseCase.apply(UUID.fromString(id), DocumentTypeMapper.toModel(ele)), DocumentTypeModel.class));
     }
 }
