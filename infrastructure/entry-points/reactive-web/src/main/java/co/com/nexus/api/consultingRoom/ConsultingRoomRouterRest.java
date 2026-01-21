@@ -35,15 +35,15 @@ public class ConsultingRoomRouterRest {
                             description = "Retorna una lista paginada de todas las salas de consulta disponibles",
                             tags = {"Consulting Rooms"},
                             parameters = {
-                                    @Parameter(name = "page", in = ParameterIn.QUERY, required = false,
+                                    @Parameter(name = "page", in = ParameterIn.QUERY,
                                             description = "Número de página para la paginación"),
-                                    @Parameter(name = "size", in = ParameterIn.QUERY, required = false,
+                                    @Parameter(name = "size", in = ParameterIn.QUERY,
                                             description = "Número de elementos por página"),
-                                    @Parameter(name = "sortField", in = ParameterIn.QUERY, required = false,
+                                    @Parameter(name = "sortField", in = ParameterIn.QUERY,
                                             description = "Campo por el cual ordenar los resultados"),
-                                    @Parameter(name = "searchKey", in = ParameterIn.QUERY, required = false,
+                                    @Parameter(name = "searchKey", in = ParameterIn.QUERY,
                                             description = "Campo por el cual se filtran resultados"),
-                                    @Parameter(name = "sortOrder", in = ParameterIn.QUERY, required = false,
+                                    @Parameter(name = "sortOrder", in = ParameterIn.QUERY,
                                             description = "Campo por el cual ordenan los elementos, puede ser 'asc' o 'desc'")
                             },
                             responses = {

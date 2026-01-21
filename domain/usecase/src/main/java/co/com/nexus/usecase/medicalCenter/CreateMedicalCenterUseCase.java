@@ -21,9 +21,7 @@ public class CreateMedicalCenterUseCase implements Function<MedicalCenterModel, 
     public Mono<MedicalCenterModel> apply(MedicalCenterModel medicalCenterModel) {
         CenterType type = medicalCenterModel.getCenterType();
         if (type == CenterType.OTHER || type == CenterType.INDEPENDENT_DOCTOR_OFFICE) {
-            medicalCenterModel.generateUniqueCode();
-            return medicalCenterRepository.save(medicalCenterModel)
-                    .flatMap(this::createMainBranch);
+            return medicalCenterRepository.save(medicalCenterModel).flatMap(this::createMainBranch);
         }
 
         return medicalCenterRepository.findByNit(medicalCenterModel.getNit())
