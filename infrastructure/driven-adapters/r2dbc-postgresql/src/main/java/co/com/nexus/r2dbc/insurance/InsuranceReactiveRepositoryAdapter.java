@@ -9,8 +9,6 @@ import co.com.nexus.r2dbc.shared.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.insurance.mapper.InsuranceMapper;
 import org.reactivecommons.utils.ObjectMapper;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.r2dbc.core.R2dbcEntityTemplate;
 import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Mono;

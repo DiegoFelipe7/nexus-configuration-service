@@ -9,5 +9,4 @@ import reactor.core.publisher.Flux;
 import java.util.UUID;
 
 public interface ConsultingRoomReactiveRepository extends ReactiveCrudRepository<ConsultingRoom, UUID>, ReactiveQueryByExampleExecutor<ConsultingRoom>, ReactiveSortingRepository<ConsultingRoom, UUID> {
-    Flux<ConsultingRoom> findAllBy(Pageable pageable);
 }

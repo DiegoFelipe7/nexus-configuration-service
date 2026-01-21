@@ -3,7 +3,6 @@ package co.com.nexus.api.consultingRoom;
 import co.com.nexus.api.consultingRoom.dto.ConsultingRoomRequest;
 import co.com.nexus.api.shared.exception.ErrorResponse;
 import co.com.nexus.model.consultingRoom.ConsultingRoomModel;
-import co.com.nexus.model.shared.pagination.QueryParams;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;

@@ -28,6 +28,7 @@ public final class MedicalServiceMapper {
                 .description(medicalServiceModel.getDescription())
                 .description(medicalServiceModel.getDescription())
                 .active(medicalServiceModel.isActive())
+                .searchKey(medicalServiceModel.generateSearchKey())
                 .updatedAt(medicalServiceModel.getUpdatedAt())
                 .createdAt(medicalServiceModel.getCreatedAt())
                 .build();
