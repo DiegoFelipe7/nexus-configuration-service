@@ -40,11 +40,13 @@ public class InsuranceReactiveRepositoryAdapter extends ReactiveAdapterOperation
 
     @Override
     public Mono<InsuranceModel> findById(UUID id) {
-        return super.findById(id);
+        return this.repository.findById(id)
+                .map(InsuranceMapper::mapToModel);
     }
 
     @Override
-    public Mono<InsuranceModel> save(InsuranceModel insuranceModel) {
-        return super.save(insuranceModel);
+    public Mono<InsuranceModel> save(InsuranceModel insurance) {
+        return this.repository.save(InsuranceMapper.mapToEntity(insurance))
+                .map(InsuranceMapper::mapToModel);
     }
 }

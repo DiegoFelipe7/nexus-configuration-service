@@ -11,4 +11,5 @@ public interface MedicalCenterRepository {
     Mono<PagingResult<MedicalCenterModel>> findAll(QueryParams queryParams);
     Mono<MedicalCenterModel> findById(UUID id);
     Mono<MedicalCenterModel> save(MedicalCenterModel medicalCenterModel);
+    Mono<MedicalCenterModel> findByNit(String nit);
 }

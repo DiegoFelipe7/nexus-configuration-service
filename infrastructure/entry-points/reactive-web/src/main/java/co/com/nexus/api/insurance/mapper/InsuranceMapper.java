@@ -15,6 +15,7 @@ public final class InsuranceMapper {
                 .name(request.getName())
                 .policyNumber(request.getPolicyNumber())
                 .type(request.getType())
+                .active(Boolean.TRUE)
                 .updatedAt(LocalDate.now())
                 .createdAt(LocalDate.now())
                 .build();

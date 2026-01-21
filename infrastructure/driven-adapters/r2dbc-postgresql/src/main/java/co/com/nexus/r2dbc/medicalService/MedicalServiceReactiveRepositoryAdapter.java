@@ -43,14 +43,16 @@ public class MedicalServiceReactiveRepositoryAdapter extends ReactiveAdapterOper
 
     @Override
     public Mono<MedicalServiceModel> findById(UUID id) {
-        return super.findById(id)
-                .switchIfEmpty(Mono.error(new NexusException("EL SERVICIO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)));
+        return this.repository.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("EL SERVICIO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)))
+                .map(MedicalServiceMapper::mapToModel);
 
     }
 
     @Override
     public Mono<MedicalServiceModel> save(MedicalServiceModel documentTypeModel) {
-        return super.save(documentTypeModel);
+        return this.repository.save(MedicalServiceMapper.mapToEntity(documentTypeModel))
+                .map(MedicalServiceMapper::mapToModel);
     }
 
     @Override

@@ -8,6 +8,7 @@ import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import co.com.nexus.r2dbc.filter.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
+import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
 import co.com.nexus.r2dbc.medicalCenterBranches.mapper.MedicalCenterBranchesMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
@@ -42,19 +43,22 @@ public class MedicalCenterBranchesReactiveRepositoryAdapter extends ReactiveAdap
 
     @Override
     public Mono<MedicalCenterBranchesModel> findById(UUID id) {
-        return super.findById(id)
-                .switchIfEmpty(Mono.error(new NexusException("SUCURSAL DE CENTRO MEDICO NO ENCONTRADA", HttpStatus.NOT_FOUND)));
+        return this.repository.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("SUCURSAL DE CENTRO MEDICO NO ENCONTRADA", HttpStatus.NOT_FOUND)))
+                .map(MedicalCenterBranchesMapper::mapToModel);
 
     }
 
     @Override
     public Mono<MedicalCenterBranchesModel> save(MedicalCenterBranchesModel medicalCenterBranchesModel) {
-        return super.save(medicalCenterBranchesModel);
+        return this.repository.save(MedicalCenterBranchesMapper.mapToEntity(medicalCenterBranchesModel))
+                .map(MedicalCenterBranchesMapper::mapToModel);
     }
 
     @Override
     public Mono<Void> deleteById(UUID id) {
-        return super.repository.deleteById(id)
-                .switchIfEmpty(Mono.error(new NexusException("SUCURSAL DE CENTRO MEDICO NO ENCONTRADA", HttpStatus.NOT_FOUND)));
+        return repository.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("SUCURSAL DE CENTRO MÉDICO NO ENCONTRADA", HttpStatus.NOT_FOUND)))
+                .flatMap(existingMedicalService -> repository.delete(existingMedicalService));
     }
 }

@@ -22,4 +22,19 @@ public final class MedicalCenterBranchesMapper {
                 .updatedAt(medicalCenterBranches.getUpdatedAt())
                 .build();
     }
+
+    public static MedicalCenterBranches mapToEntity(MedicalCenterBranchesModel medicalCenterBranches) {
+        return MedicalCenterBranches.builder()
+                .id(medicalCenterBranches.getId())
+                .medicalCenterId(medicalCenterBranches.getMedicalCenterId())
+                .name(medicalCenterBranches.getName())
+                .address(medicalCenterBranches.getAddress())
+                .city(medicalCenterBranches.getCity())
+                .country(medicalCenterBranches.getCountry())
+                .email(medicalCenterBranches.getEmail())
+                .active(medicalCenterBranches.isActive())
+                .createdAt(medicalCenterBranches.getCreatedAt())
+                .updatedAt(medicalCenterBranches.getUpdatedAt())
+                .build();
+    }
 }

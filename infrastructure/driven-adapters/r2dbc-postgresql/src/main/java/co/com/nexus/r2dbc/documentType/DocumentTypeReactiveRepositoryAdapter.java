@@ -43,12 +43,15 @@ public class DocumentTypeReactiveRepositoryAdapter extends ReactiveAdapterOperat
 
     @Override
     public Mono<DocumentTypeModel> findById(UUID id) {
-        return super.findById(id);
+        return this.repository.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("EL TIPO DE DOCUMENTO NO ENCONTRADO", HttpStatus.NOT_FOUND)))
+                .map(DocumentTypeMapper::mapToModel);
     }
 
     @Override
     public Mono<DocumentTypeModel> save(DocumentTypeModel documentTypeModel) {
-        return super.save(documentTypeModel);
+        return this.repository.save(DocumentTypeMapper.mapToEntity(documentTypeModel))
+                .map(DocumentTypeMapper::mapToModel);
     }
 
     @Override

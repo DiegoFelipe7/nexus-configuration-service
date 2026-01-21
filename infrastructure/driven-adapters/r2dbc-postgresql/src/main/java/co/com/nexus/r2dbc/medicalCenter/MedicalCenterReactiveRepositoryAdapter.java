@@ -13,6 +13,7 @@ import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -43,14 +44,23 @@ public class MedicalCenterReactiveRepositoryAdapter extends ReactiveAdapterOpera
 
     @Override
     public Mono<MedicalCenterModel> findById(UUID id) {
-        return super.findById(id)
-                .switchIfEmpty(Mono.error(new NexusException("EL CENTRO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)));
+        return this.repository.findById(id)
+                .switchIfEmpty(Mono.error(new NexusException("EL CENTRO MÉDICO NO EXISTE", HttpStatus.NOT_FOUND)))
+                .map(MedicalCenterMapper::mapToModel);
 
     }
 
     @Override
+    @Transactional
     public Mono<MedicalCenterModel> save(MedicalCenterModel medicalCenterModel) {
-        return super.save(medicalCenterModel);
+        return this.repository.save(MedicalCenterMapper.mapToEntity(medicalCenterModel))
+                .map(MedicalCenterMapper::mapToModel);
+    }
+
+    @Override
+    public Mono<MedicalCenterModel> findByNit(String nit) {
+        return this.repository.findByNit(nit)
+                .flatMap(ele->Mono.error(new NexusException("EL NIT YA SE ENCUENTRA REGISTRADO", HttpStatus.BAD_REQUEST)));
     }
 
 }
