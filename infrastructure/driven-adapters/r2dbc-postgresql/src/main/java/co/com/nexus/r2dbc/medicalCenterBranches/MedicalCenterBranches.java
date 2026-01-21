@@ -24,6 +24,7 @@ public class MedicalCenterBranches {
     private String city;
     private String country;
     private String email;
+    private String searchKey;
     private String phone;
     private boolean active;
     private LocalDateTime createdAt;

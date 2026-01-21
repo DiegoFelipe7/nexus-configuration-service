@@ -15,6 +15,7 @@ public final class InsuranceMapper {
                 .policyNumber(insurance.getPolicyNumber())
                 .type(insurance.getType())
                 .active(insurance.isActive())
+                .searchKey(insurance.getSearchKey())
                 .updatedAt(insurance.getUpdatedAt())
                 .createdAt(insurance.getCreatedAt())
                 .build();
@@ -29,6 +30,7 @@ public final class InsuranceMapper {
                 .policyNumber(insuranceModel.getPolicyNumber())
                 .type(insuranceModel.getType())
                 .active(insuranceModel.isActive())
+                .searchKey(insuranceModel.generateSearchKey())
                 .updatedAt(insuranceModel.getUpdatedAt())
                 .createdAt(insuranceModel.getCreatedAt())
                 .build();

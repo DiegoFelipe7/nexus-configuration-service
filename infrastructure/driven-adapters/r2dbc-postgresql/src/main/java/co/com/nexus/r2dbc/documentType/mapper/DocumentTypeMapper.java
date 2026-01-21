@@ -15,6 +15,7 @@ public final class DocumentTypeMapper {
                 .name(documentType.getName())
                 .description(documentType.getDescription())
                 .active(documentType.isActive())
+                .searchKey(documentType.getSearchKey())
                 .updatedAt(documentType.getUpdatedAt())
                 .createdAt(documentType.getCreatedAt())
                 .build();
@@ -27,6 +28,7 @@ public final class DocumentTypeMapper {
                 .name(documentTypeModel.getName())
                 .description(documentTypeModel.getDescription())
                 .active(documentTypeModel.isActive())
+                .searchKey(documentTypeModel.generateSearchKey())
                 .updatedAt(documentTypeModel.getUpdatedAt())
                 .createdAt(documentTypeModel.getCreatedAt())
                 .build();

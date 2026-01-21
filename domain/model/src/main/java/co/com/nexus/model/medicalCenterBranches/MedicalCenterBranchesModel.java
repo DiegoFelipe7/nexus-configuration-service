@@ -17,8 +17,13 @@ public class MedicalCenterBranchesModel {
     private String city;
     private String country;
     private String phone;
+    private String searchKey;
     private String email;
     private boolean active;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    public String generateSearchKey() {
+        return String.format("%s|%s|%s", name, email, phone).toLowerCase();
+    }
 }

@@ -18,7 +18,13 @@ public class MedicalServiceModel {
     private BigDecimal price;
     private Long durationInMinutes;
     private String description;
+    private String searchKey;
     private boolean active;
     private LocalDate createdAt;
     private LocalDate updatedAt;
+
+
+    public String generateSearchKey() {
+        return String.format("%s|%s|%s", code, name, price).toLowerCase();
+    }
 }

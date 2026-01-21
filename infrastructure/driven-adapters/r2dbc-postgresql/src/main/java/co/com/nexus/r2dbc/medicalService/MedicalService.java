@@ -25,6 +25,7 @@ public class MedicalService {
     private BigDecimal price;
     private String description;
     private boolean active;
+    private String searchKey;
     private LocalDate createdAt;
     private LocalDate updatedAt;
 }

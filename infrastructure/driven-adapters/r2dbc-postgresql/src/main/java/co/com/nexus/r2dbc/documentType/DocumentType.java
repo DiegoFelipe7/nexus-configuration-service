@@ -22,6 +22,7 @@ public class DocumentType {
     private String code;
     private String name;
     private String description;
+    private String searchKey;
     private boolean active;
     private LocalDate createdAt;
     private LocalDate updatedAt;

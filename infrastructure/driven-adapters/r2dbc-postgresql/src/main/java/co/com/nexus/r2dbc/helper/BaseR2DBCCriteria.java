@@ -8,19 +8,17 @@ import org.springframework.data.relational.core.query.Query;
 import javax.swing.*;
 
 
-public abstract class BaseR2dbcCriteria {
+public abstract class BaseR2DBCCriteria {
     protected Criteria criteria;
     private final QueryParams queryParams;
-
     protected abstract void addFilters();
 
-    protected BaseR2dbcCriteria(QueryParams queryParams) {
+    protected BaseR2DBCCriteria(QueryParams queryParams) {
         this.criteria = Criteria.empty();
         this.queryParams = queryParams;
     }
 
-    public Query build(QueryParams params) {
-        applyGlobalFilters();
+    public Query buildQuery(QueryParams params) {
         return Query.query(criteria)
                 .sort(buildSort())
                 .limit(params.getSize())

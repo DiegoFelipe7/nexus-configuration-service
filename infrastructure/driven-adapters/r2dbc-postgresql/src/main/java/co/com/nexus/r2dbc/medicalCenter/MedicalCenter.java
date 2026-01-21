@@ -22,6 +22,7 @@ public class MedicalCenter {
     private String name;
     private String email;
     private String phone;
+    private String searchKey;
     private String description;
     private String address;
     private String country;

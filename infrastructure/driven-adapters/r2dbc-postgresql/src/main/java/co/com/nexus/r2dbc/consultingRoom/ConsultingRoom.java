@@ -24,6 +24,7 @@ public class ConsultingRoom {
     private Integer floor;
     private String name;
     private ConsultingRoomStatus status;
+    private String searchKey;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

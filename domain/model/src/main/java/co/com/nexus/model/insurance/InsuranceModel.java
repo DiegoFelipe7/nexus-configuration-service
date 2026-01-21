@@ -18,6 +18,11 @@ public class InsuranceModel {
     private String policyNumber;
     private InsuranceType type;
     private boolean active;
+    private String searchKey;
     private LocalDate createdAt;
     private LocalDate updatedAt;
+
+    public String generateSearchKey() {
+        return String.format("%s|%s|%s", name, policyNumber, type.name()).toLowerCase();
+    }
 }

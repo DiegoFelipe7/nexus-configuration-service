@@ -20,15 +20,15 @@ public class MedicalCenterModel {
     private String email;
     private String phone;
     private String description;
+    private String searchKey;
     private String address;
     private String country;
     private String city;
     private LocalDate createdAt;
     private LocalDate updatedAt;
 
-
-    public void generateUniqueCode() {
-        this.nit = UUID.randomUUID().toString();
+    public String generateSearchKey() {
+        return String.format("%s|%s|%s|%s", nit, name, email, centerType.name()).toLowerCase();
     }
 
 }

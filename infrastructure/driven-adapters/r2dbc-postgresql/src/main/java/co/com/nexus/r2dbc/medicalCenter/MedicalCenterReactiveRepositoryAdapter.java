@@ -6,12 +6,15 @@ import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.helper.PagingExecutor;
+import co.com.nexus.r2dbc.shared.BaseCriteria;
+import co.com.nexus.r2dbc.shared.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.r2dbc.core.R2dbcEntityTemplate;
+import org.springframework.data.relational.core.query.Criteria;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
@@ -25,17 +28,19 @@ public class MedicalCenterReactiveRepositoryAdapter extends ReactiveAdapterOpera
         UUID,
         MedicalCenterReactiveRepository
         > implements MedicalCenterRepository {
-    public MedicalCenterReactiveRepositoryAdapter(MedicalCenterReactiveRepository repository, ObjectMapper mapper) {
+    private final R2dbcEntityTemplate template;
 
+    public MedicalCenterReactiveRepositoryAdapter(MedicalCenterReactiveRepository repository, ObjectMapper mapper, R2dbcEntityTemplate template) {
         super(repository, mapper, d -> mapper.map(d, MedicalCenterModel.MedicalCenterModelBuilder.class).build());
+        this.template = template;
     }
 
     @Override
     public Mono<PagingResult<MedicalCenterModel>> findAll(QueryParams queryParams) {
-        Pageable pageable = PageRequest.of(queryParams.getPage(), queryParams.getSize());
+        BaseCriteria criteria = new BaseCriteria(queryParams);
         return PagingExecutor.execute(
                 queryParams,
-                this.repository.findAllBy(pageable).collectList(),
+                this.template.select(criteria.buildQuery(queryParams), MedicalCenter.class).collectList(),
                 this.repository.count(),
                 MedicalCenterMapper::mapToModel
         );
@@ -61,7 +66,7 @@ public class MedicalCenterReactiveRepositoryAdapter extends ReactiveAdapterOpera
     public Mono<MedicalCenterModel> findByNit(String nit) {
         return this.repository.findByNit(nit)
                 .map(MedicalCenterMapper::mapToModel)
-                .flatMap(ele->Mono.error(new NexusException("EL NIT YA SE ENCUENTRA REGISTRADO", HttpStatus.BAD_REQUEST)));
+                .flatMap(ele -> Mono.error(new NexusException("EL NIT YA SE ENCUENTRA REGISTRADO", HttpStatus.BAD_REQUEST)));
     }
 
 }

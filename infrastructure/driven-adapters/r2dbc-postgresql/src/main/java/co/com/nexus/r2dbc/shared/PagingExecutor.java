@@ -1,4 +1,4 @@
-package co.com.nexus.r2dbc.helper;
+package co.com.nexus.r2dbc.shared;
 
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;

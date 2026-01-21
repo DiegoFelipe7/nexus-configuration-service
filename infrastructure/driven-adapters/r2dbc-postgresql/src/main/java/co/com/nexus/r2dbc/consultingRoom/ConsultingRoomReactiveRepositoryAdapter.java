@@ -8,15 +8,10 @@ import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
 import co.com.nexus.r2dbc.consultingRoom.mapper.ConsultingRoomMapper;
 import co.com.nexus.r2dbc.consultingRoom.query.ConsultingRoomCriteria;
-import co.com.nexus.r2dbc.helper.PagingExecutor;
+import co.com.nexus.r2dbc.shared.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import org.reactivecommons.utils.ObjectMapper;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.r2dbc.core.R2dbcEntityTemplate;
-import org.springframework.data.relational.core.query.Criteria;
-import org.springframework.data.relational.core.query.Query;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
@@ -42,7 +37,7 @@ public class ConsultingRoomReactiveRepositoryAdapter extends ReactiveAdapterOper
         ConsultingRoomCriteria criteria = new ConsultingRoomCriteria(queryParams);
         return PagingExecutor.execute(
                 queryParams,
-                template.select(criteria.build(queryParams), ConsultingRoom.class).collectList(),
+                template.select(criteria.buildQuery(queryParams), ConsultingRoom.class).collectList(),
                 this.repository.count(),
                 ConsultingRoomMapper::mapToModel
         );

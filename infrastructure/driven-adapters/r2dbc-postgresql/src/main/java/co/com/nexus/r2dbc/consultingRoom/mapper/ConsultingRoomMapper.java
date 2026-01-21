@@ -16,6 +16,7 @@ public final class ConsultingRoomMapper {
                 .number(consultingRoom.getNumber())
                 .floor(consultingRoom.getFloor())
                 .status(consultingRoom.getStatus())
+                .searchKey(consultingRoom.getSearchKey())
                 .createdAt(consultingRoom.getCreatedAt())
                 .updatedAt(consultingRoom.getUpdatedAt())
                 .build();
@@ -29,6 +30,7 @@ public final class ConsultingRoomMapper {
                 .number(consultingRoom.getNumber())
                 .floor(consultingRoom.getFloor())
                 .status(consultingRoom.getStatus())
+                .searchKey(consultingRoom.generateSearchKey())
                 .createdAt(consultingRoom.getCreatedAt())
                 .updatedAt(consultingRoom.getUpdatedAt())
                 .build();

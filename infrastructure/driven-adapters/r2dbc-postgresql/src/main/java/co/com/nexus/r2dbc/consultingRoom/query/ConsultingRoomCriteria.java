@@ -1,22 +1,23 @@
 package co.com.nexus.r2dbc.consultingRoom.query;
 
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.helper.BaseR2dbcCriteria;
+import co.com.nexus.r2dbc.helper.BaseR2DBCCriteria;
 import org.springframework.data.domain.Sort;
 
 import javax.swing.*;
 
-public final class ConsultingRoomCriteria extends BaseR2dbcCriteria {
+public final class ConsultingRoomCriteria extends BaseR2DBCCriteria {
     private final QueryParams queryParams;
 
     public ConsultingRoomCriteria(QueryParams queryParams) {
         super(queryParams);
         this.queryParams = queryParams;
+        this.addFilters();
     }
 
     @Override
-    protected void addFilters() {
-        build();
+    public void addFilters() {
+
     }
 
     @Override
