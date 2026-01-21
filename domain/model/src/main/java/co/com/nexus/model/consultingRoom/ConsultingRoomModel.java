@@ -13,7 +13,7 @@ import java.util.UUID;
 @Builder(toBuilder = true)
 public class ConsultingRoomModel {
     private UUID id;
-    private UUID medicalCenterId;
+    private UUID branchId;
     private Integer number;
     private Integer floor;
     private String name;

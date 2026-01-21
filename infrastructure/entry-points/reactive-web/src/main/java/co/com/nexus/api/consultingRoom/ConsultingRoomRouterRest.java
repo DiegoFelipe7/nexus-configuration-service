@@ -3,6 +3,7 @@ package co.com.nexus.api.consultingRoom;
 import co.com.nexus.api.consultingRoom.dto.ConsultingRoomRequest;
 import co.com.nexus.api.shared.exception.ErrorResponse;
 import co.com.nexus.model.consultingRoom.ConsultingRoomModel;
+import co.com.nexus.model.shared.pagination.QueryParams;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -14,7 +15,6 @@ import org.springdoc.core.annotations.RouterOperation;
 import org.springdoc.core.annotations.RouterOperations;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
@@ -35,6 +35,18 @@ public class ConsultingRoomRouterRest {
                             summary = "Obtener todas las salas de consulta",
                             description = "Retorna una lista paginada de todas las salas de consulta disponibles",
                             tags = {"Consulting Rooms"},
+                            parameters = {
+                                    @Parameter(name = "page", in = ParameterIn.QUERY, required = false,
+                                            description = "Número de página para la paginación"),
+                                    @Parameter(name = "size", in = ParameterIn.QUERY, required = false,
+                                            description = "Número de elementos por página"),
+                                    @Parameter(name = "sortField", in = ParameterIn.QUERY, required = false,
+                                            description = "Campo por el cual ordenar los resultados"),
+                                    @Parameter(name = "searchKey", in = ParameterIn.QUERY, required = false,
+                                            description = "Campo por el cual se filtran resultados"),
+                                    @Parameter(name = "sortOrder", in = ParameterIn.QUERY, required = false,
+                                            description = "Campo por el cual ordenan los elementos, puede ser 'asc' o 'desc'")
+                            },
                             responses = {
                                     @ApiResponse(responseCode = "200", description = "Lista de salas de consulta obtenida exitosamente"),
                                     @ApiResponse(responseCode = "500", description = "Error interno del servidor", 

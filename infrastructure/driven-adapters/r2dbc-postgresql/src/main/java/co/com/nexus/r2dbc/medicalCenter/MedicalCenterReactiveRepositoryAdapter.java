@@ -6,7 +6,7 @@ import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.filter.PagingExecutor;
+import co.com.nexus.r2dbc.helper.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.medicalCenter.mapper.MedicalCenterMapper;
 import org.reactivecommons.utils.ObjectMapper;
@@ -60,6 +60,7 @@ public class MedicalCenterReactiveRepositoryAdapter extends ReactiveAdapterOpera
     @Override
     public Mono<MedicalCenterModel> findByNit(String nit) {
         return this.repository.findByNit(nit)
+                .map(MedicalCenterMapper::mapToModel)
                 .flatMap(ele->Mono.error(new NexusException("EL NIT YA SE ENCUENTRA REGISTRADO", HttpStatus.BAD_REQUEST)));
     }
 

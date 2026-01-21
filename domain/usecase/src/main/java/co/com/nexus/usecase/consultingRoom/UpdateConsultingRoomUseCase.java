@@ -17,7 +17,7 @@ public class UpdateConsultingRoomUseCase implements BiFunction<UUID, ConsultingR
     public Mono<ConsultingRoomModel> apply(UUID uuid, ConsultingRoomModel consultingRoomModel) {
         return consultingRoomRepository.findById(uuid)
                 .flatMap(existingRoom -> {
-                    existingRoom.setMedicalCenterId(consultingRoomModel.getMedicalCenterId());
+                    existingRoom.setBranchId(consultingRoomModel.getBranchId());
                     existingRoom.setNumber(consultingRoomModel.getNumber());
                     existingRoom.setFloor(consultingRoomModel.getFloor());
                     existingRoom.setStatus(consultingRoomModel.getStatus());

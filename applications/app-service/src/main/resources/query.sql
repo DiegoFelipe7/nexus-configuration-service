@@ -66,7 +66,7 @@ CREATE TABLE medical_services (
 
 CREATE TABLE consulting_rooms (
                                   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-                                  medical_center_id UUID NOT NULL,
+                                  branch_id UUID NOT NULL,
                                   number INTEGER NOT NULL,
                                   floor INTEGER NOT NULL,
                                   name VARCHAR(50) NOT NULL,
@@ -75,12 +75,9 @@ CREATE TABLE consulting_rooms (
                                   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
                                   CONSTRAINT fk_consulting_room_center
-                                      FOREIGN KEY (medical_center_id)
-                                          REFERENCES medical_centers(id)
-                                          ON DELETE CASCADE,
-                                          
-                                  CONSTRAINT uk_consulting_room_per_center
-                                      UNIQUE (medical_center_id, number, floor)
-);
+                                      FOREIGN KEY (branch_id)
+                                          REFERENCES medical_center_branches(id)
+                                          ON DELETE CASCADE
 
+);
 

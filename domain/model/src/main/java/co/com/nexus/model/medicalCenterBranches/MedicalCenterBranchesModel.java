@@ -16,6 +16,7 @@ public class MedicalCenterBranchesModel {
     private String address;
     private String city;
     private String country;
+    private String phone;
     private String email;
     private boolean active;
     private LocalDateTime createdAt;

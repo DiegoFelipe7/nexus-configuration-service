@@ -11,7 +11,8 @@ public final class ConsultingRoomMapper {
     public static ConsultingRoomModel mapToModel(ConsultingRoom consultingRoom) {
         return ConsultingRoomModel.builder()
                 .id(consultingRoom.getId())
-                .medicalCenterId(consultingRoom.getMedicalCenterId())
+                .branchId(consultingRoom.getBranchId())
+                .name(consultingRoom.getName())
                 .number(consultingRoom.getNumber())
                 .floor(consultingRoom.getFloor())
                 .status(consultingRoom.getStatus())
@@ -23,7 +24,8 @@ public final class ConsultingRoomMapper {
     public static ConsultingRoom mapToEntity(ConsultingRoomModel consultingRoom) {
         return ConsultingRoom.builder()
                 .id(consultingRoom.getId())
-                .medicalCenterId(consultingRoom.getMedicalCenterId())
+                .branchId(consultingRoom.getBranchId())
+                .name(consultingRoom.getName())
                 .number(consultingRoom.getNumber())
                 .floor(consultingRoom.getFloor())
                 .status(consultingRoom.getStatus())

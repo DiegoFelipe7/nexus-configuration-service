@@ -6,7 +6,7 @@ import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.exception.NexusException;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.filter.PagingExecutor;
+import co.com.nexus.r2dbc.helper.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.medicalService.mapper.MedicalServiceMapper;
 import org.reactivecommons.utils.ObjectMapper;

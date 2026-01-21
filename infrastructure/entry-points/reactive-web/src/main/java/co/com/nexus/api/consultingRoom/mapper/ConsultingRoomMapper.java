@@ -13,8 +13,9 @@ public final class ConsultingRoomMapper {
     public static List<ConsultingRoomModel> toModel(List<ConsultingRoomRequest> consultingRoomRequests) {
         return consultingRoomRequests.stream().map(request ->
                 ConsultingRoomModel.builder()
-                        .medicalCenterId(request.getMedicalCenterId())
+                        .branchId(request.getBranchId())
                         .number(request.getNumber())
+                        .name(request.getName())
                         .floor(request.getFloor())
                         .status(request.getStatus())
                         .build())
@@ -23,7 +24,8 @@ public final class ConsultingRoomMapper {
 
     public static ConsultingRoomModel toModel(ConsultingRoomRequest request) {
         return ConsultingRoomModel.builder()
-                .medicalCenterId(request.getMedicalCenterId())
+                .branchId(request.getBranchId())
+                .name(request.getName())
                 .number(request.getNumber())
                 .floor(request.getFloor())
                 .status(request.getStatus())
@@ -32,8 +34,9 @@ public final class ConsultingRoomMapper {
 
     public static ConsultingRoomModel toModel(ConsultingRoomRequest request, ConsultingRoomModel existing) {
         return existing.toBuilder()
-                .medicalCenterId(request.getMedicalCenterId())
+                .branchId(request.getBranchId())
                 .number(request.getNumber())
+                .name(request.getName())
                 .floor(request.getFloor())
                 .status(request.getStatus())
                 .build();

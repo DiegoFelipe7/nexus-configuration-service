@@ -47,6 +47,7 @@ public class CreateMedicalCenterUseCase implements Function<MedicalCenterModel, 
                 .city(center.getCity())
                 .country(center.getCountry())
                 .email(center.getEmail())
+                .phone(center.getPhone())
                 .active(Boolean.TRUE)
                 .build();
 

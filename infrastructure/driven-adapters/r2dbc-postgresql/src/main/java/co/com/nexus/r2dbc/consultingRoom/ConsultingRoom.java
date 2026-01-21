@@ -19,9 +19,10 @@ import java.util.UUID;
 public class ConsultingRoom {
     @Id
     private UUID id;
-    private UUID medicalCenterId;
+    private UUID branchId;
     private Integer number;
     private Integer floor;
+    private String name;
     private ConsultingRoomStatus status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

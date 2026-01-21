@@ -4,7 +4,7 @@ import co.com.nexus.model.insurance.InsuranceModel;
 import co.com.nexus.model.insurance.gateways.InsuranceRepository;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.model.shared.pagination.QueryParams;
-import co.com.nexus.r2dbc.filter.PagingExecutor;
+import co.com.nexus.r2dbc.helper.PagingExecutor;
 import co.com.nexus.r2dbc.helper.ReactiveAdapterOperations;
 import co.com.nexus.r2dbc.insurance.mapper.InsuranceMapper;
 import org.reactivecommons.utils.ObjectMapper;

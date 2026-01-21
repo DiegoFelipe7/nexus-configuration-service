@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+import javax.swing.*;
+
 @Data
 @SuperBuilder
 @NoArgsConstructor
@@ -16,6 +18,11 @@ public class QueryParams {
     @Builder.Default
     private Integer size = 10;
     @Builder.Default
-    private String sortField = "createdAt";
+    private String sortField = "";
+    @Builder.Default
+    private String searchKey = "";
+    @Builder.Default
+    private SortOrder sortOrder = SortOrder.ASCENDING;
+
 
 }
