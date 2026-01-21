@@ -14,7 +14,6 @@ public class BaseCriteria extends BaseR2DBCCriteria {
     public void addFilters() {
         // Implement any specific filters for the base criteria if needed
         // For now, it just initializes the criteria without additional filters
-        build();
     }
 
 

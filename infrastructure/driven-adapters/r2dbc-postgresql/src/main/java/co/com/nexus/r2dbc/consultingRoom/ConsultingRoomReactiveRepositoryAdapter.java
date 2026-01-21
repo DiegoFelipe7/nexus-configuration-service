@@ -33,8 +33,8 @@ public class ConsultingRoomReactiveRepositoryAdapter extends ReactiveAdapterOper
     }
 
     @Override
-    public Mono<PagingResult<ConsultingRoomModel>> findAll(QueryParams queryParams) {
-        ConsultingRoomCriteria criteria = new ConsultingRoomCriteria(queryParams);
+    public Mono<PagingResult<ConsultingRoomModel>> findAllById(UUID id, QueryParams queryParams) {
+        ConsultingRoomCriteria criteria = new ConsultingRoomCriteria(id,queryParams);
         return PagingExecutor.execute(
                 queryParams,
                 template.select(criteria.buildQuery(queryParams), ConsultingRoom.class).collectList(),

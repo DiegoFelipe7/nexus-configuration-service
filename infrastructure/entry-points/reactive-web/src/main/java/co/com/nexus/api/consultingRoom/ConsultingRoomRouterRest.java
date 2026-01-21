@@ -27,14 +27,20 @@ public class ConsultingRoomRouterRest {
     @Bean
     @RouterOperations({
             @RouterOperation(
-                    path = "/consulting-rooms",
+                    path = "/consulting-rooms/{branchId}",
                     method = RequestMethod.GET,
                     operation = @Operation(
                             operationId = "getAllConsultingRooms",
-                            summary = "Obtener todas las salas de consulta",
+                            summary = "Obtener todas las salas de consulta de una sucursal",
                             description = "Retorna una lista paginada de todas las salas de consulta disponibles",
                             tags = {"Consulting Rooms"},
                             parameters = {
+                                    @Parameter(
+                                            name = "branchId",
+                                            in = ParameterIn.PATH,
+                                            description = "Identificador de la sucursal",
+                                            required = true
+                                    ),
                                     @Parameter(name = "page", in = ParameterIn.QUERY,
                                             description = "Número de página para la paginación"),
                                     @Parameter(name = "size", in = ParameterIn.QUERY,
@@ -48,7 +54,7 @@ public class ConsultingRoomRouterRest {
                             },
                             responses = {
                                     @ApiResponse(responseCode = "200", description = "Lista de salas de consulta obtenida exitosamente"),
-                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", 
+                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
                             }
                     )
@@ -66,11 +72,11 @@ public class ConsultingRoomRouterRest {
                                             description = "ID único de la sala de consulta")
                             },
                             responses = {
-                                    @ApiResponse(responseCode = "200", description = "Sala de consulta encontrada", 
+                                    @ApiResponse(responseCode = "200", description = "Sala de consulta encontrada",
                                             content = @Content(schema = @Schema(implementation = ConsultingRoomModel.class))),
-                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada", 
+                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", 
+                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
                             }
                     )
@@ -86,11 +92,11 @@ public class ConsultingRoomRouterRest {
                             requestBody = @RequestBody(required = true,
                                     content = @Content(schema = @Schema(implementation = ConsultingRoomRequest.class))),
                             responses = {
-                                    @ApiResponse(responseCode = "200", description = "Sala de consulta creada exitosamente", 
+                                    @ApiResponse(responseCode = "200", description = "Sala de consulta creada exitosamente",
                                             content = @Content(schema = @Schema(implementation = ConsultingRoomModel.class))),
-                                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", 
+                                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", 
+                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
                             }
                     )
@@ -110,13 +116,13 @@ public class ConsultingRoomRouterRest {
                             requestBody = @RequestBody(required = true,
                                     content = @Content(schema = @Schema(implementation = ConsultingRoomRequest.class))),
                             responses = {
-                                    @ApiResponse(responseCode = "200", description = "Sala de consulta actualizada exitosamente", 
+                                    @ApiResponse(responseCode = "200", description = "Sala de consulta actualizada exitosamente",
                                             content = @Content(schema = @Schema(implementation = ConsultingRoomModel.class))),
-                                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", 
+                                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada", 
+                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", 
+                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
                             }
                     )
@@ -135,16 +141,16 @@ public class ConsultingRoomRouterRest {
                             },
                             responses = {
                                     @ApiResponse(responseCode = "204", description = "Sala de consulta eliminada exitosamente"),
-                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada", 
+                                    @ApiResponse(responseCode = "404", description = "Sala de consulta no encontrada",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", 
+                                    @ApiResponse(responseCode = "500", description = "Error interno del servidor",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
                             }
                     )
             )
     })
     public RouterFunction<ServerResponse> consultingRoomRouterFunction(ConsultingRoomHandler handler) {
-        return route(GET("/consulting-rooms"), handler::getAllConsultingRooms)
+        return route(GET("/consulting-rooms/{branchId}"), handler::getAllConsultingRooms)
                 .andRoute(GET("/consulting-rooms/{id}"), handler::getConsultingRoomById)
                 .andRoute(POST("/consulting-rooms"), handler::createConsultingRoom)
                 .andRoute(PUT("/consulting-rooms/{id}"), handler::updateConsultingRoom)

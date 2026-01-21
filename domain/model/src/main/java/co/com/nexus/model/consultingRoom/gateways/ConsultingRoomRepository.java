@@ -8,11 +8,11 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 public interface ConsultingRoomRepository {
-    Mono<PagingResult<ConsultingRoomModel>> findAll(QueryParams queryParams);
-    
+    Mono<PagingResult<ConsultingRoomModel>> findAllById(UUID id, QueryParams queryParams);
+
     Mono<ConsultingRoomModel> findById(UUID id);
-    
+
     Mono<ConsultingRoomModel> save(ConsultingRoomModel consultingRoom);
-    
+
     Mono<Void> deleteById(UUID id);
 }

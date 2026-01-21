@@ -41,11 +41,10 @@ public class ConsultingRoomHandler {
     }
 
     public Mono<ServerResponse> getAllConsultingRooms(ServerRequest request) {
+        String id = request.pathVariable("branchId");
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getAllConsultingRoomUseCase.apply(
-                                QueryParamsMapper.mapToQueryParams(request)),
-                        PagingResult.class);
+                .body(getAllConsultingRoomUseCase.apply(UUID.fromString(id), QueryParamsMapper.mapToQueryParams(request)), PagingResult.class);
     }
 
     public Mono<ServerResponse> getConsultingRoomById(ServerRequest request) {

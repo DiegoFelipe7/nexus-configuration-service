@@ -11,6 +11,7 @@ import javax.swing.*;
 public abstract class BaseR2DBCCriteria {
     protected Criteria criteria;
     private final QueryParams queryParams;
+
     protected abstract void addFilters();
 
     protected BaseR2DBCCriteria(QueryParams queryParams) {
@@ -19,6 +20,9 @@ public abstract class BaseR2DBCCriteria {
     }
 
     public Query buildQuery(QueryParams params) {
+        this.applyGlobalFilters();
+        this.addFilters();
+
         return Query.query(criteria)
                 .sort(buildSort())
                 .limit(params.getSize())
@@ -43,12 +47,6 @@ public abstract class BaseR2DBCCriteria {
                 : Criteria.where("search_key")
                 .like(queryParams.getSearchKey().trim() + "%");
 
-
-    }
-
-
-    public Criteria build() {
-        return criteria;
     }
 
 }
