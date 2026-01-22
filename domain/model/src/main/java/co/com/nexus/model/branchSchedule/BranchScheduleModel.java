@@ -18,7 +18,6 @@ public class BranchScheduleModel {
     private DayOfWeek dayOfWeek;
     private LocalTime startTime;
     private LocalTime endTime;
-    private Integer slotMinutes;
     private boolean active;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -35,7 +34,4 @@ public class BranchScheduleModel {
         return startTime != null && endTime != null && startTime.isBefore(endTime);
     }
 
-    public boolean isValidSlotMinutes() {
-        return slotMinutes != null && slotMinutes > 0 && slotMinutes <= 480; // Máximo 8 horas
-    }
 }
