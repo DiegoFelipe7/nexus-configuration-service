@@ -1,4 +1,4 @@
-package co.com.nexus.r2dbc.medicalCenterBranches;
+package co.com.nexus.r2dbc.branch;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,12 +10,13 @@ import org.springframework.data.relational.core.mapping.Table;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder(toBuilder = true)
 @Data
-@Table(name = "medical_center_branches")
-public class MedicalCenterBranches {
+@Table(name = "branch")
+public class Branch {
     @Id
     private UUID id;
     private UUID medicalCenterId;

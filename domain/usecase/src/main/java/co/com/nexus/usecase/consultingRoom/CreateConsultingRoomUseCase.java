@@ -2,7 +2,7 @@ package co.com.nexus.usecase.consultingRoom;
 
 import co.com.nexus.model.consultingRoom.ConsultingRoomModel;
 import co.com.nexus.model.consultingRoom.gateways.ConsultingRoomRepository;
-import co.com.nexus.model.medicalCenterBranches.gateways.MedicalCenterBranchesRepository;
+import co.com.nexus.model.branch.gateways.MedicalCenterBranchesRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Flux;
 import java.util.*;

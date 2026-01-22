@@ -1,8 +1,9 @@
-package co.com.nexus.api.medicalCenterBranches;
+package co.com.nexus.api.branch;
 
-import co.com.nexus.api.medicalCenterBranches.dto.MedicalCenterBranchesRequest;
+import co.com.nexus.api.branch.dto.BranchRequest;
 import co.com.nexus.api.shared.exception.ErrorResponse;
-import co.com.nexus.model.medicalCenterBranches.MedicalCenterBranchesModel;
+import co.com.nexus.model.branch.BranchModel;
+import co.com.nexus.model.branch.MedicalCenterBranchesModel;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -23,7 +24,7 @@ import static org.springframework.web.reactive.function.server.RequestPredicates
 import static org.springframework.web.reactive.function.server.RouterFunctions.route;
 
 @Configuration
-public class MedicalCenterBranchesRouterRest {
+public class BranchRouterRest {
 
     @Bean
     @RouterOperations({
@@ -41,7 +42,7 @@ public class MedicalCenterBranchesRouterRest {
                                             description = "Lista de sucursales obtenida exitosamente",
                                             content = @Content(
                                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                                    schema = @Schema(implementation = MedicalCenterBranchesModel.class)
+                                                    schema = @Schema(implementation = BranchModel.class)
                                             )
                                     ),
                                     @ApiResponse(
@@ -78,7 +79,7 @@ public class MedicalCenterBranchesRouterRest {
                                             description = "Sucursal encontrada",
                                             content = @Content(
                                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                                    schema = @Schema(implementation = MedicalCenterBranchesModel.class)
+                                                    schema = @Schema(implementation = BranchModel.class)
                                             )
                                     ),
                                     @ApiResponse(
@@ -113,7 +114,7 @@ public class MedicalCenterBranchesRouterRest {
                                     required = true,
                                     content = @Content(
                                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                            schema = @Schema(implementation = MedicalCenterBranchesRequest.class)
+                                            schema = @Schema(implementation = BranchRequest.class)
                                     )
                             ),
                             responses = {
@@ -122,7 +123,7 @@ public class MedicalCenterBranchesRouterRest {
                                             description = "Sucursal creada exitosamente",
                                             content = @Content(
                                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                                    schema = @Schema(implementation = MedicalCenterBranchesModel.class)
+                                                    schema = @Schema(implementation = BranchModel.class)
                                             )
                                     ),
                                     @ApiResponse(
@@ -166,7 +167,7 @@ public class MedicalCenterBranchesRouterRest {
                                     required = true,
                                     content = @Content(
                                             mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                            schema = @Schema(implementation = MedicalCenterBranchesRequest.class)
+                                            schema = @Schema(implementation = BranchRequest.class)
                                     )
                             ),
                             responses = {
@@ -175,7 +176,7 @@ public class MedicalCenterBranchesRouterRest {
                                             description = "Sucursal actualizada exitosamente",
                                             content = @Content(
                                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                                    schema = @Schema(implementation = MedicalCenterBranchesModel.class)
+                                                    schema = @Schema(implementation = BranchModel.class)
                                             )
                                     ),
                                     @ApiResponse(
@@ -247,11 +248,11 @@ public class MedicalCenterBranchesRouterRest {
                     )
             )
     })
-    public RouterFunction<ServerResponse> medicalCenterBranchesRouterFunction(MedicalCenterBranchesHandler handler) {
-        return route(GET("medical-center-branches"), handler::getAllMedicalCenterBranches)
-                .and(route(GET("medical-center-branches/{id}"), handler::getMedicalCenterBranchesById))
-                .and(route(POST("medical-center-branches"), handler::createMedicalCenterBranches))
-                .and(route(PATCH("medical-center-branches/{id}"), handler::updateMedicalCenterBranches))
-                .and(route(DELETE("medical-center-branches/{id}"), handler::deleteMedicalCenterBranches));
+    public RouterFunction<ServerResponse> medicalCenterBranchesRouterFunction(BranchHandler handler) {
+        return route(GET("medical-center/{medicalCenterId}/branches"), handler::getAllBranches)
+                .and(route(GET("medical-center/branches/{id}"), handler::getBranchById))
+                .and(route(POST("medical-center/branches"), handler::createBranch))
+                .and(route(PATCH("medical-center/branches/{id}"), handler::updateBranch))
+                .and(route(DELETE("medical-center/branches/{id}"), handler::deleteBranch));
     }
 }

@@ -2,8 +2,8 @@ package co.com.nexus.usecase.medicalCenter;
 
 import co.com.nexus.model.medicalCenter.MedicalCenterModel;
 import co.com.nexus.model.medicalCenter.gateways.MedicalCenterRepository;
-import co.com.nexus.model.medicalCenterBranches.MedicalCenterBranchesModel;
-import co.com.nexus.model.medicalCenterBranches.gateways.MedicalCenterBranchesRepository;
+import co.com.nexus.model.branch.MedicalCenterBranchesModel;
+import co.com.nexus.model.branch.gateways.MedicalCenterBranchesRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.enums.CenterType;
 import co.com.nexus.model.shared.exception.NexusException;

@@ -1,4 +1,4 @@
-package co.com.nexus.model.medicalCenterBranches;
+package co.com.nexus.model.branch;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -9,7 +9,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
-public class MedicalCenterBranchesModel {
+public class BranchModel {
     private UUID id;
     private UUID medicalCenterId;
     private String name;

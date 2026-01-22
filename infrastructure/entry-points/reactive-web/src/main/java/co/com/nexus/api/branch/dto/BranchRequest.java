@@ -1,4 +1,4 @@
-package co.com.nexus.api.medicalCenterBranches.dto;
+package co.com.nexus.api.branch.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -15,7 +15,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
-public class MedicalCenterBranchesRequest {
+public class BranchRequest {
     
     @NotNull(message = "El ID del centro médico es obligatorio")
     private UUID medicalCenterId;

@@ -1,7 +1,7 @@
-package co.com.nexus.usecase.medicalCenterBranches;
+package co.com.nexus.usecase.branch;
 
-import co.com.nexus.model.medicalCenterBranches.MedicalCenterBranchesModel;
-import co.com.nexus.model.medicalCenterBranches.gateways.MedicalCenterBranchesRepository;
+import co.com.nexus.model.branch.MedicalCenterBranchesModel;
+import co.com.nexus.model.branch.gateways.MedicalCenterBranchesRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
@@ -10,7 +10,7 @@ import java.util.UUID;
 import java.util.function.BiFunction;
 
 @RequiredArgsConstructor
-public class UpdateMedicalCenterBranchesUseCase implements BiFunction<UUID, MedicalCenterBranchesModel, Mono<MedicalCenterBranchesModel>> {
+public class UpdateBranchUseCase implements BiFunction<UUID, MedicalCenterBranchesModel, Mono<MedicalCenterBranchesModel>> {
     private final MedicalCenterBranchesRepository medicalCenterBranchesRepository;
 
     @Override
