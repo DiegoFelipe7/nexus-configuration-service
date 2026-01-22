@@ -37,12 +37,6 @@ public class BranchScheduleRequest {
     @Schema(description = "Hora de fin del horario", example = "18:00", required = true)
     private LocalTime endTime;
 
-    @NotNull(message = "Los minutos por slot son requeridos")
-    @Min(value = 1, message = "Los minutos por slot deben ser mayor a 0")
-    @Max(value = 480, message = "Los minutos por slot no pueden ser mayor a 480 (8 horas)")
-    @Schema(description = "Duración en minutos de cada slot de cita", example = "30", required = true)
-    private Integer slotMinutes;
-
     @Schema(description = "Indica si el horario está activo", example = "true", defaultValue = "true")
     private boolean active = true;
 }

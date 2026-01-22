@@ -53,8 +53,8 @@ public class DoctorScheduleReactiveRepositoryAdapter extends ReactiveAdapterOper
     }
 
     @Override
-    public Flux<DoctorScheduleModel> findByDoctorId(UUID doctorId) {
-        return this.repository.findByDoctorId(doctorId)
+    public Flux<DoctorScheduleModel> findAllByDoctorId(UUID doctorId) {
+        return this.repository.findAllByDoctorId(doctorId)
                 .map(DoctorScheduleMapper::mapToModel);
     }
 

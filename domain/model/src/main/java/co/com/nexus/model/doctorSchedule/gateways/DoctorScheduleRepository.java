@@ -14,12 +14,8 @@ public interface DoctorScheduleRepository {
     
     Mono<DoctorScheduleModel> findById(UUID id);
     
-    Flux<DoctorScheduleModel> findByDoctorId(UUID doctorId);
-    
-    Flux<DoctorScheduleModel> findByDoctorIdAndDayOfWeek(UUID doctorId, DayOfWeek dayOfWeek);
-    
-    Flux<DoctorScheduleModel> findByDoctorIdAndActive(UUID doctorId, boolean active);
-    
+    Flux<DoctorScheduleModel> findAllByDoctorId(UUID doctorId);
+
     Mono<DoctorScheduleModel> save(DoctorScheduleModel doctorSchedule);
     
     Mono<Void> deleteById(UUID id);

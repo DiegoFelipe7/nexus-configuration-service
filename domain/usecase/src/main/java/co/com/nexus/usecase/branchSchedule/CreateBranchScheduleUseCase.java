@@ -17,7 +17,6 @@ public class CreateBranchScheduleUseCase implements Function<BranchScheduleModel
         return Mono.just(branchScheduleModel)
                 .filter(schedule -> schedule.isValidTimeRange())
                 .switchIfEmpty(Mono.error(new IllegalArgumentException("Invalid time range: start time must be before end time")))
-                .filter(schedule -> schedule.isValidSlotMinutes())
                 .switchIfEmpty(Mono.error(new IllegalArgumentException("Invalid slot minutes: must be between 1 and 480")))
                 .map(schedule -> schedule.toBuilder()
                         .createdAt(LocalDateTime.now())

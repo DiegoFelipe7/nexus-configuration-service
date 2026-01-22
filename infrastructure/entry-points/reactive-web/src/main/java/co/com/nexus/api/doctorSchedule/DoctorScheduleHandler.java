@@ -41,7 +41,7 @@ public class DoctorScheduleHandler {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(getAllDoctorScheduleUseCase.apply(
-                        QueryParamsMapper.mapToQueryParams(request)), 
+                        QueryParamsMapper.mapToQueryParams(request)),
                         PagingResult.class);
     }
 
@@ -49,13 +49,13 @@ public class DoctorScheduleHandler {
         UUID id = UUID.fromString(request.pathVariable("id"));
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getDoctorScheduleByIdUseCase.apply(id), 
+                .body(getDoctorScheduleByIdUseCase.apply(id),
                         DoctorScheduleModel.class);
     }
 
     public Mono<ServerResponse> getDoctorSchedulesByDoctorId(ServerRequest request) {
         UUID doctorId = UUID.fromString(request.pathVariable("doctorId"));
-        
+
         // Verificar si se especifica un día de la semana
         return request.queryParam("dayOfWeek")
                 .map(dayParam -> {
@@ -64,7 +64,7 @@ public class DoctorScheduleHandler {
                         return ServerResponse.ok()
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .body(getDoctorScheduleByDoctorIdUseCase.apply(doctorId)
-                                        .filter(schedule -> schedule.getDayOfWeek().equals(dayOfWeek)), 
+                                        .filter(schedule -> schedule.getDayOfWeek().equals(dayOfWeek)),
                                         DoctorScheduleModel.class);
                     } catch (IllegalArgumentException e) {
                         return ServerResponse.badRequest()
@@ -73,7 +73,7 @@ public class DoctorScheduleHandler {
                 })
                 .orElse(ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(getDoctorScheduleByDoctorIdUseCase.apply(doctorId), 
+                        .body(getDoctorScheduleByDoctorIdUseCase.apply(doctorId),
                                 DoctorScheduleModel.class));
     }
 
@@ -82,7 +82,7 @@ public class DoctorScheduleHandler {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(getDoctorScheduleByDoctorIdUseCase.apply(doctorId)
-                        .filter(DoctorScheduleModel::isActive), 
+                        .filter(DoctorScheduleModel::isActive),
                         DoctorScheduleModel.class);
     }
 
@@ -92,8 +92,8 @@ public class DoctorScheduleHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(req -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateDoctorScheduleUseCase.apply(
-                                DoctorScheduleMapper.mapToModelWithId(req, id)),
+                        .body(updateDoctorScheduleUseCase.apply(id,
+                                DoctorScheduleMapper.mapToModel(req)),
                                 DoctorScheduleModel.class));
     }
 }

@@ -57,8 +57,7 @@ public class BranchScheduleHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(req -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateBranchScheduleUseCase.apply(
-                                        BranchScheduleMapper.mapToModelWithId(req, id)),
+                        .body(updateBranchScheduleUseCase.apply(id, BranchScheduleMapper.mapToModel(req)),
                                 BranchScheduleModel.class));
     }
 }

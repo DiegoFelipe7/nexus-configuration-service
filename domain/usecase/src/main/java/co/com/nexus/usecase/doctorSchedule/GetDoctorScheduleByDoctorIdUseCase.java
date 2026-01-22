@@ -14,6 +14,6 @@ public class GetDoctorScheduleByDoctorIdUseCase implements Function<UUID, Flux<D
 
     @Override
     public Flux<DoctorScheduleModel> apply(UUID doctorId) {
-        return doctorScheduleRepository.findByDoctorId(doctorId);
+        return doctorScheduleRepository.findAllByDoctorId(doctorId);
     }
 }
