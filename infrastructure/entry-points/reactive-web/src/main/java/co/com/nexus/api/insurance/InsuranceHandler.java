@@ -3,6 +3,7 @@ package co.com.nexus.api.insurance;
 import co.com.nexus.api.config.ObjectValidator;
 import co.com.nexus.api.insurance.dto.InsuranceRequest;
 import co.com.nexus.api.insurance.mapper.InsuranceMapper;
+import co.com.nexus.api.shared.mapper.QueryParamsMapper;
 import co.com.nexus.model.insurance.InsuranceModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.usecase.insurance.CreateInsuranceUseCase;
@@ -33,13 +34,13 @@ public class InsuranceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(createInsuranceUseCase.apply(InsuranceMapper.mapToUserModel(ele)), InsuranceModel.class));
+                        .body(createInsuranceUseCase.apply(InsuranceMapper.toModel(ele)), InsuranceModel.class));
     }
 
     public Mono<ServerResponse> getAllInsurances(ServerRequest request) {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getAllInsuranceUseCase.apply(InsuranceMapper.mapToQueryParams(request)), PagingResult.class);
+                .body(getAllInsuranceUseCase.apply(QueryParamsMapper.mapToQueryParams(request)), PagingResult.class);
     }
 
     public Mono<ServerResponse> getInsuranceById(ServerRequest request) {
@@ -55,6 +56,6 @@ public class InsuranceHandler {
                 .flatMap(objectValidator::validate)
                 .flatMap(ele -> ServerResponse.ok()
                         .contentType(MediaType.APPLICATION_JSON)
-                        .body(updateInsuranceUseCase.apply(UUID.fromString(id), InsuranceMapper.mapToUserModel(ele)), InsuranceModel.class));
+                        .body(updateInsuranceUseCase.apply(UUID.fromString(id), InsuranceMapper.toModel(ele)), InsuranceModel.class));
     }
 }

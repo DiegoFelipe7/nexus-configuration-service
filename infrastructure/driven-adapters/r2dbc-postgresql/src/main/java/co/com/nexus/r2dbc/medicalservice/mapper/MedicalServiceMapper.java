@@ -1,7 +1,6 @@
-package co.com.nexus.r2dbc.medicalservice.mapper;
-
-import co.com.nexus.model.medicalservice.MedicalServiceModel;
-import co.com.nexus.r2dbc.medicalservice.MedicalService;
+package co.com.nexus.r2dbc.medicalService.mapper;
+import co.com.nexus.model.medicalService.MedicalServiceModel;
+import co.com.nexus.r2dbc.medicalService.MedicalService;
 
 public final class MedicalServiceMapper {
     private MedicalServiceMapper() {
@@ -14,6 +13,7 @@ public final class MedicalServiceMapper {
                 .code(medicalService.getCode())
                 .name(medicalService.getName())
                 .description(medicalService.getDescription())
+                .price(medicalService.getPrice())
                 .active(medicalService.isActive())
                 .updatedAt(medicalService.getUpdatedAt())
                 .createdAt(medicalService.getCreatedAt())
@@ -26,7 +26,9 @@ public final class MedicalServiceMapper {
                 .code(medicalServiceModel.getCode())
                 .name(medicalServiceModel.getName())
                 .description(medicalServiceModel.getDescription())
+                .description(medicalServiceModel.getDescription())
                 .active(medicalServiceModel.isActive())
+                .searchKey(medicalServiceModel.generateSearchKey())
                 .updatedAt(medicalServiceModel.getUpdatedAt())
                 .createdAt(medicalServiceModel.getCreatedAt())
                 .build();
