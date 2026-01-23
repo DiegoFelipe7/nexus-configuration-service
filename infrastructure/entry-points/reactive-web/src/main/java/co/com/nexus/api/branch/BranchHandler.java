@@ -5,7 +5,6 @@ import co.com.nexus.api.branch.dto.BranchRequest;
 import co.com.nexus.api.branch.mapper.BranchMapper;
 import co.com.nexus.api.shared.mapper.QueryParamsMapper;
 import co.com.nexus.model.branch.BranchModel;
-import co.com.nexus.model.branch.MedicalCenterBranchesModel;
 import co.com.nexus.model.shared.pagination.PagingResult;
 import co.com.nexus.usecase.branch.CreateBranchUseCase;
 import co.com.nexus.usecase.branch.DeleteBranchUseCase;
@@ -42,9 +41,7 @@ public class BranchHandler {
     public Mono<ServerResponse> getAllBranches(ServerRequest request) {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(getAllBranchesUseCase.apply(
-                                QueryParamsMapper.mapToQueryParams(request)),
-                        PagingResult.class);
+                .body(getAllBranchesUseCase.get(), PagingResult.class);
     }
 
     public Mono<ServerResponse> getBranchById(ServerRequest request) {

@@ -1,7 +1,7 @@
 package co.com.nexus.usecase.branch;
 
-import co.com.nexus.model.branch.MedicalCenterBranchesModel;
-import co.com.nexus.model.branch.gateways.MedicalCenterBranchesRepository;
+import co.com.nexus.model.branch.BranchModel;
+import co.com.nexus.model.branch.gateways.BranchRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
@@ -10,23 +10,23 @@ import java.util.UUID;
 import java.util.function.BiFunction;
 
 @RequiredArgsConstructor
-public class UpdateBranchUseCase implements BiFunction<UUID, MedicalCenterBranchesModel, Mono<MedicalCenterBranchesModel>> {
-    private final MedicalCenterBranchesRepository medicalCenterBranchesRepository;
+public class UpdateBranchUseCase implements BiFunction<UUID, BranchModel, Mono<BranchModel>> {
+    private final BranchRepository branchRepository;
 
     @Override
-    public Mono<MedicalCenterBranchesModel> apply(UUID uuid, MedicalCenterBranchesModel medicalCenterBranchesModel) {
-        return medicalCenterBranchesRepository.findById(uuid)
+    public Mono<BranchModel> apply(UUID uuid, BranchModel branchModel) {
+        return branchRepository.findById(uuid)
                 .flatMap(existingBranch -> {
-                    existingBranch.setMedicalCenterId(medicalCenterBranchesModel.getMedicalCenterId());
-                    existingBranch.setName(medicalCenterBranchesModel.getName());
-                    existingBranch.setAddress(medicalCenterBranchesModel.getAddress());
-                    existingBranch.setCity(medicalCenterBranchesModel.getCity());
-                    existingBranch.setCountry(medicalCenterBranchesModel.getCountry());
-                    existingBranch.setEmail(medicalCenterBranchesModel.getEmail());
-                    existingBranch.setActive(medicalCenterBranchesModel.isActive());
+                    existingBranch.setMedicalCenterId(branchModel.getMedicalCenterId());
+                    existingBranch.setName(branchModel.getName());
+                    existingBranch.setAddress(branchModel.getAddress());
+                    existingBranch.setCity(branchModel.getCity());
+                    existingBranch.setCountry(branchModel.getCountry());
+                    existingBranch.setEmail(branchModel.getEmail());
+                    existingBranch.setActive(branchModel.isActive());
                     existingBranch.setUpdatedAt(LocalDateTime.now());
 
-                    return medicalCenterBranchesRepository.save(existingBranch);
+                    return branchRepository.save(existingBranch);
                 });
     }
 }

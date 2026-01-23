@@ -3,7 +3,6 @@ package co.com.nexus.api.branch;
 import co.com.nexus.api.branch.dto.BranchRequest;
 import co.com.nexus.api.shared.exception.ErrorResponse;
 import co.com.nexus.model.branch.BranchModel;
-import co.com.nexus.model.branch.MedicalCenterBranchesModel;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -29,13 +28,22 @@ public class BranchRouterRest {
     @Bean
     @RouterOperations({
             @RouterOperation(
-                    path = "/medical-center-branches",
+                    path = "/medical-center/{medicalCenterId}/branches",
                     method = RequestMethod.GET,
                     operation = @Operation(
-                            operationId = "getAllMedicalCenterBranches",
-                            summary = "Obtener todas las sucursales de centros médicos",
-                            description = "Retorna una lista paginada de todas las sucursales de centros médicos disponibles",
-                            tags = {"Medical Center Branches"},
+                            operationId = "getAllBranches",
+                            summary = "Obtener todas las sucursales de un centro médico",
+                            description = "Retorna una lista paginada de todas las sucursales disponibles para un centro médico",
+                            tags = {"Branches"},
+                            parameters = {
+                                    @Parameter(
+                                            name = "medicalCenterId",
+                                            description = "ID único del centro médico",
+                                            required = true,
+                                            in = ParameterIn.PATH,
+                                            schema = @Schema(type = "string", format = "uuid")
+                                    )
+                            },
                             responses = {
                                     @ApiResponse(
                                             responseCode = "200",
@@ -57,13 +65,13 @@ public class BranchRouterRest {
                     )
             ),
             @RouterOperation(
-                    path = "/medical-center-branches/{id}",
+                    path = "/medical-center/branches/{id}",
                     method = RequestMethod.GET,
                     operation = @Operation(
-                            operationId = "getMedicalCenterBranchesById",
+                            operationId = "getBranchById",
                             summary = "Obtener sucursal por ID",
                             description = "Retorna una sucursal específica basada en su ID único",
-                            tags = {"Medical Center Branches"},
+                            tags = {"Branches"},
                             parameters = {
                                     @Parameter(
                                             name = "id",
@@ -102,13 +110,13 @@ public class BranchRouterRest {
                     )
             ),
             @RouterOperation(
-                    path = "/medical-center-branches",
+                    path = "/medical-center/branches",
                     method = RequestMethod.POST,
                     operation = @Operation(
-                            operationId = "createMedicalCenterBranches",
+                            operationId = "createBranch",
                             summary = "Crear nueva sucursal",
-                            description = "Crea una nueva sucursal de centro médico con la información proporcionada",
-                            tags = {"Medical Center Branches"},
+                            description = "Crea una nueva sucursal con la información proporcionada",
+                            tags = {"Branches"},
                             requestBody = @RequestBody(
                                     description = "Datos de la sucursal a crear",
                                     required = true,
@@ -146,13 +154,13 @@ public class BranchRouterRest {
                     )
             ),
             @RouterOperation(
-                    path = "/medical-center-branches/{id}",
+                    path = "/medical-center/branches/{id}",
                     method = RequestMethod.PATCH,
                     operation = @Operation(
-                            operationId = "updateMedicalCenterBranches",
+                            operationId = "updateBranch",
                             summary = "Actualizar sucursal",
                             description = "Actualiza parcialmente los datos de una sucursal existente",
-                            tags = {"Medical Center Branches"},
+                            tags = {"Branches"},
                             parameters = {
                                     @Parameter(
                                             name = "id",
@@ -207,13 +215,13 @@ public class BranchRouterRest {
                     )
             ),
             @RouterOperation(
-                    path = "/medical-center-branches/{id}",
+                    path = "/medical-center/branches/{id}",
                     method = RequestMethod.DELETE,
                     operation = @Operation(
-                            operationId = "deleteMedicalCenterBranches",
+                            operationId = "deleteBranch",
                             summary = "Eliminar sucursal",
                             description = "Elimina una sucursal específica por su ID",
-                            tags = {"Medical Center Branches"},
+                            tags = {"Branches"},
                             parameters = {
                                     @Parameter(
                                             name = "id",

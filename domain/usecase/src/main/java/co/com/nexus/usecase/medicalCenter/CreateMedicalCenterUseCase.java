@@ -1,9 +1,9 @@
 package co.com.nexus.usecase.medicalCenter;
 
+import co.com.nexus.model.branch.BranchModel;
+import co.com.nexus.model.branch.gateways.BranchRepository;
 import co.com.nexus.model.medicalCenter.MedicalCenterModel;
 import co.com.nexus.model.medicalCenter.gateways.MedicalCenterRepository;
-import co.com.nexus.model.branch.MedicalCenterBranchesModel;
-import co.com.nexus.model.branch.gateways.MedicalCenterBranchesRepository;
 import co.com.nexus.model.shared.constants.HttpStatus;
 import co.com.nexus.model.shared.enums.CenterType;
 import co.com.nexus.model.shared.exception.NexusException;
@@ -15,7 +15,7 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class CreateMedicalCenterUseCase implements Function<MedicalCenterModel, Mono<MedicalCenterModel>> {
     private final MedicalCenterRepository medicalCenterRepository;
-    private final MedicalCenterBranchesRepository medicalCenterBranchesRepository;
+    private final BranchRepository branchRepository;
 
     @Override
     public Mono<MedicalCenterModel> apply(MedicalCenterModel medicalCenterModel) {
@@ -38,7 +38,7 @@ public class CreateMedicalCenterUseCase implements Function<MedicalCenterModel, 
     }
 
     private Mono<MedicalCenterModel> createMainBranch(MedicalCenterModel center) {
-        MedicalCenterBranchesModel branch = MedicalCenterBranchesModel.builder()
+        BranchModel branch = BranchModel.builder()
                 .medicalCenterId(center.getId())
                 .name(center.getName())
                 .address(center.getAddress())
@@ -49,6 +49,6 @@ public class CreateMedicalCenterUseCase implements Function<MedicalCenterModel, 
                 .active(Boolean.TRUE)
                 .build();
 
-        return medicalCenterBranchesRepository.save(branch).thenReturn(center);
+        return branchRepository.save(branch).thenReturn(center);
     }
 }
